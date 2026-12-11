@@ -1,0 +1,126 @@
+package lu.govjobs.monitor.ui
+
+import android.content.Context
+import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.test.core.app.ActivityScenario
+import androidx.test.core.app.ApplicationProvider
+import lu.govjobs.monitor.BuildConfig
+import lu.govjobs.monitor.R
+import lu.govjobs.monitor.i18n.AppLanguage
+import lu.govjobs.monitor.i18n.LanguageStore
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+/** Starts the real activity on the JVM: first start of each edition and every interface language. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class UiSmokeTest {
+
+    @get:Rule
+    val rule = createEmptyComposeRule()
+
+    private val app: Context = ApplicationProvider.getApplicationContext()
+    private val prefs get() = app.getSharedPreferences("govjobs_settings", Context.MODE_PRIVATE)
+
+    private fun text(language: AppLanguage, id: Int): String {
+        LanguageStore.set(app, language)
+        return LanguageStore.wrap(app).getString(id)
+    }
+
+    @Test
+    fun `first start uses the edition's default language`() {
+        prefs.edit().clear().commit()
+        ActivityScenario.launch(MainActivity::class.java).use {
+            if (BuildConfig.SHOW_LANGUAGE_PICKER) {
+                // GitHub edition: English language picker first.
+                assertEquals(AppLanguage.EN, LanguageStore.current(app))
+                rule.onNodeWithText("Choose your language", substring = true).assertExists()
+                rule.onNodeWithText("Continue").performClick()
+                rule.onNodeWithText("Check now", substring = true).assertExists()
+            } else {
+                // Private edition: straight into the German app.
+                assertEquals(AppLanguage.DE, LanguageStore.current(app))
+                rule.onNodeWithText("Jetzt prüfen", substring = true).assertExists()
+            }
+        }
+    }
+
+    @Test
+    fun `every language renders home and settings`() {
+        AppLanguage.entries.forEach { language ->
+            prefs.edit().clear().putBoolean("ui_language_chosen", true).commit()
+            val checkNow = text(language, R.string.home_scan_now)
+            val settings = text(language, R.string.nav_settings)
+            val languageSection = text(language, R.string.section_language)
+            ActivityScenario.launch(MainActivity::class.java).use {
+                rule.onNodeWithText(checkNow, substring = true).assertExists()
+                rule.onAllNodesWithText(settings)[0].performClick()
+                rule.onNodeWithText(languageSection).assertExists()
+                rule.onNodeWithText(text(language, R.string.action_debug_log)).assertExists()
+            }
+        }
+    }
+
+    @Test
+    fun `reset button, debug log menu and exit dialog are reachable`() {
+        prefs.edit().clear().putBoolean("ui_language_chosen", true).putString("ui_language", "en")
+            .putBoolean("auto_scan_on_open", true).commit()
+        ActivityScenario.launch(MainActivity::class.java).use {
+            // 1.5 reset: top bar button -> confirmation -> settings back to defaults
+            rule.onNodeWithContentDescription("Reset inputs").performClick()
+            rule.onNodeWithText("Reset inputs?").assertExists()
+            rule.onNodeWithText("Reset").performClick()
+            rule.waitForIdle()
+            assertEquals(false, prefs.getBoolean("auto_scan_on_open", true))
+
+            // 1.2 debug log: menu -> debug log screen
+            rule.onNodeWithContentDescription("More options").performClick()
+            rule.onNodeWithText("Debug log").performClick()
+            rule.onNodeWithText("Debug logs").assertExists()
+            rule.onNodeWithContentDescription("Back").performClick()
+
+            // 1.6 exit button exists in the top bar
+            rule.onNodeWithContentDescription("Exit app").assertExists()
+        }
+    }
+}
+
+/** 1.1: the progress card shows percent, elapsed and remaining time and a cancel button. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class ProgressViewTest {
+    @get:Rule
+    val rule = androidx.compose.ui.test.junit4.createComposeRule()
+
+    @Test
+    fun `progress card shows percent, times and cancel`() {
+        val app: Context = ApplicationProvider.getApplicationContext()
+        LanguageStore.set(app, AppLanguage.EN)
+        var cancelled = false
+        val progress = lu.govjobs.monitor.domain.ScanProgress(
+            headline = "Result page 3 of at least 15",
+            pagesLoaded = 2, jobsFound = 40, fraction = 0.25f,
+            startedAt = System.currentTimeMillis() - 30_000
+        )
+        rule.setContent {
+            androidx.compose.runtime.CompositionLocalProvider(
+                androidx.compose.ui.platform.LocalContext provides LanguageStore.wrap(app)
+            ) {
+                lu.govjobs.monitor.ui.common.ScanProgressView(progress, onCancel = { cancelled = true })
+            }
+        }
+        rule.onNodeWithText("25%").assertExists()
+        rule.onNodeWithText("Elapsed: 0:30").assertExists()
+        rule.onNodeWithText("Remaining: about", substring = true).assertExists()
+        rule.onNodeWithText("Cancel scan").performClick()
+        assertEquals(true, cancelled)
+    }
+}

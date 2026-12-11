@@ -1,0 +1,17 @@
+*.iml
+.gradle/
+local.properties
+.idea/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+# Signing keys and their passwords never belong into the repository.
+signing/
+*.jks
+*.keystore
+# Debug logs
+*.log
+# Private edition (name and application id of the owner's installation)
+private-flavor.properties
