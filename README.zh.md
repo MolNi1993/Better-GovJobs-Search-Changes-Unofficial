@@ -6,13 +6,13 @@
 
 <p align="center">
   <b>一眼看出卢森堡哪些公共职位是新增的、已更改的或已消失的。</b><br>
-  变化检测 · 本地搜索与筛选 · TXT/PDF 导出 · 11 种语言
+  变化检测 · 收藏 · 本地搜索与筛选 · TXT/PDF 导出 · 11 种语言
 </p>
 
 <p align="center">
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-blue"></a>
   <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B-3DDC84">
-  <a href="../../releases/latest"><img alt="Version 5.0" src="https://img.shields.io/badge/Version-5.0-success"></a>
+  <a href="../../releases/latest"><img alt="Version 6.0" src="https://img.shields.io/badge/Version-6.0-success"></a>
   <img alt="Internet: govjobs.public.lu only" src="https://img.shields.io/badge/Internet-govjobs.public.lu%20only-lightgrey">
 </p>
 
@@ -34,9 +34,10 @@
 ## 截图
 
 <p align="center">
-  <img src="docs/screenshots/zh/1-home.png" width="260" alt="首页">
-  <img src="docs/screenshots/zh/2-jobs.png" width="260" alt="新职位列表">
-  <img src="docs/screenshots/zh/3-detail.png" width="260" alt="职位详情">
+  <img src="docs/screenshots/zh/1-home.png" width="200" alt="首页">
+  <img src="docs/screenshots/zh/2-jobs.png" width="200" alt="新职位列表">
+  <img src="docs/screenshots/zh/3-favorites.png" width="200" alt="收藏">
+  <img src="docs/screenshots/zh/4-detail.png" width="200" alt="职位详情">
 </p>
 
 <p align="center"><sub>截图使用的是虚构的示例数据。</sub></p>
@@ -45,6 +46,7 @@
 
 - **可靠的比较**——通过 GovJobs 参考编号和内容哈希识别职位。失败或不完整的扫描绝不会更改你的数据；网站结构变化会被报告出来，而不会把所有职位显示为已消失。
 - **标签页**：新增 · 已更改 · 重新出现 · 已消失 · 全部当前职位，另有忽略重音的本地搜索。
+- **收藏**：点按职位上的星标，即可将其收集到单独的列表中，该列表有自己的搜索、筛选、排序和导出。即使职位已从 GovJobs 上消失，收藏仍会保留。
 - **筛选条件**会一直保留，直到你更改：职级/薪资组、全职或兼职、学历层次、**文凭专业方向**（根据详情页推断）、部门、机构或市镇、类别、身份、合同类型、国籍、地区。
 - **职位详情**包含详情页的所有字段和章节、“已查看”标记，以及在 GovJobs 上打开的按钮。
 - **导出**当前列表为 TXT 或 PDF，简要或包含完整详情。

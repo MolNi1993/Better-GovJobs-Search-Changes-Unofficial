@@ -80,6 +80,7 @@ object ExportContent {
             add(ExportField(texts.get(R.string.sort_discovered), Dates.dateTime(j.firstSeenAt)))
             add(ExportField(texts.get(R.string.ex_last_seen), Dates.dateTime(j.lastSeenAt)))
             j.seenAt?.let { add(ExportField(texts.get(R.string.ex_viewed), Dates.dateTime(it))) }
+            item.favorite?.let { add(ExportField(texts.get(R.string.ex_favorite), Dates.dateTime(it.addedAt))) }
         }
 
         val sections = if (!detailed) emptyList() else buildList {

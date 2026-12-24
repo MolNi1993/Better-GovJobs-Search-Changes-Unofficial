@@ -20,6 +20,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.PrimaryScrollableTabRow
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Tab
@@ -30,6 +31,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -38,13 +40,16 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
 import lu.govjobs.monitor.R
+import lu.govjobs.monitor.data.db.JobWithDetail
 import lu.govjobs.monitor.domain.JobFilter
 import lu.govjobs.monitor.domain.JobSort
 import lu.govjobs.monitor.domain.JobTab
 import lu.govjobs.monitor.ui.common.EmptyState
 import lu.govjobs.monitor.ui.common.Gap
 
+/** The job list with its tabs or, with a favourites [viewModel], the list of marked offers. */
 @Composable
 fun JobsScreen(
     viewModel: JobsViewModel,
@@ -55,6 +60,7 @@ fun JobsScreen(
     val exporting by viewModel.exporting.collectAsState()
     val feedback by viewModel.exportFeedback.collectAsState()
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
 
     // One list state per tab, created from the position saved in the ViewModel. The list leaves the
     // composition while the detail view (and the browser after it) is open; without this the
@@ -79,6 +85,26 @@ fun JobsScreen(
         if (before != null && before != inputs) listState.scrollToItem(0)
     }
 
+    val removedText = stringResource(R.string.favorite_removed)
+    val undoLabel = stringResource(R.string.undo)
+    fun toggleFavorite(item: JobWithDetail) {
+        val key = item.job.identityKey
+        val mark = item.favorite
+        if (mark == null) {
+            viewModel.addFavorite(key)
+            return
+        }
+        viewModel.removeFavorite(key)
+        // In the favourites list the offer vanishes at once, so an accidental tap can be undone.
+        if (viewModel.favorites) scope.launch {
+            snackbarHostState.currentSnackbarData?.dismiss()
+            val result = snackbarHostState.showSnackbar(
+                removedText, actionLabel = undoLabel, duration = SnackbarDuration.Short
+            )
+            if (result == SnackbarResult.ActionPerformed) viewModel.addFavorite(key, mark.addedAt)
+        }
+    }
+
     val shareLabel = stringResource(R.string.share)
     val shareTitle = stringResource(R.string.export_share_title)
     var showFilters by remember { mutableStateOf(false) }
@@ -101,11 +127,22 @@ fun JobsScreen(
     }
 
     Column(Modifier.fillMaxSize()) {
-        PrimaryScrollableTabRow(
-            selectedTabIndex = JobTab.entries.indexOf(state.tab),
+        if (viewModel.favorites) {
+            Column(Modifier.padding(horizontal = 16.dp)) {
+                Gap(16)
+                Text(stringResource(R.string.nav_favorites), style = MaterialTheme.typography.headlineSmall)
+                Text(
+                    stringResource(R.string.favorites_subtitle),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Gap(4)
+            }
+        } else PrimaryScrollableTabRow(
+            selectedTabIndex = JobTab.listTabs.indexOf(state.tab),
             edgePadding = 8.dp
         ) {
-            JobTab.entries.forEach { tab ->
+            JobTab.listTabs.forEach { tab ->
                 val count = state.counts[tab] ?: 0
                 val tabLabel = stringResource(tab.labelRes)
                 Tab(
@@ -161,7 +198,7 @@ fun JobsScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(8.dp)
                     )
-                    JobSort.entries.forEach { option ->
+                    JobSort.optionsFor(viewModel.favorites).forEach { option ->
                         DropdownMenuItem(
                             text = { Text(stringResource(option.labelRes) + if (state.sort == option) "  ✓" else "") },
                             onClick = {
@@ -206,6 +243,7 @@ fun JobsScreen(
                 stringResource(
                     when {
                         state.query.isNotEmpty() || state.filter.activeCount > 0 -> R.string.empty_filtered
+                        state.tab == JobTab.FAVORITES -> R.string.empty_favorites
                         state.tab == JobTab.ALL -> R.string.empty_all
                         else -> R.string.empty_tab
                     }
@@ -228,7 +266,11 @@ fun JobsScreen(
                     )
                 }
                 items(state.jobs, key = { it.job.identityKey }) { item ->
-                    JobCard(item = item, onClick = { onOpenJob(item.job.identityKey) })
+                    JobCard(
+                        item = item,
+                        onClick = { onOpenJob(item.job.identityKey) },
+                        onToggleFavorite = { toggleFavorite(item) }
+                    )
                 }
                 item { Gap(8) }
             }

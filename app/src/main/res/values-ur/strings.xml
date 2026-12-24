@@ -3,6 +3,7 @@
 <resources>
     <string name="nav_home">ہوم</string>
     <string name="nav_jobs">ملازمتیں</string>
+    <string name="nav_favorites">پسندیدہ</string>
     <string name="nav_history">تاریخچہ</string>
     <string name="nav_settings">ترتیبات</string>
     <string name="action_reset">اندراجات ری سیٹ کریں</string>
@@ -10,7 +11,7 @@
     <string name="action_debug_log">ڈیبگ لاگ</string>
     <string name="action_more">مزید اختیارات</string>
     <string name="reset_dialog_title">اندراجات ری سیٹ کریں؟</string>
-    <string name="reset_dialog_text">تلاش، فلٹر، ترتیب، آؤٹ پٹ فولڈر اور تمام ترتیبات ابتدائی حالت میں واپس آ جائیں گی۔ محفوظ ملازمتیں، تاریخچہ اور زبان برقرار رہیں گی۔</string>
+    <string name="reset_dialog_text">تلاش، فلٹر، ترتیب، آؤٹ پٹ فولڈر اور تمام ترتیبات ابتدائی حالت میں واپس آ جائیں گی۔ محفوظ ملازمتیں، پسندیدہ، تاریخچہ اور زبان برقرار رہیں گی۔</string>
     <string name="reset_confirm">ری سیٹ کریں</string>
     <string name="reset_done">اندراجات ری سیٹ ہو گئے۔</string>
     <string name="exit_dialog_title">ایپ بند کریں؟</string>
@@ -88,6 +89,7 @@
     <string name="sort_title">عنوان</string>
     <string name="sort_organisation">وزارت/انتظامیہ</string>
     <string name="sort_group">کیریئر/تنخواہ گروپ</string>
+    <string name="sort_marked">حال ہی میں شامل</string>
     <string name="workload_full">کل وقتی</string>
     <string name="workload_part">جز وقتی</string>
     <string name="workload_other">دیگر کام کا بوجھ (tâche)</string>
@@ -108,6 +110,13 @@
     <string name="empty_filtered">کوئی ملازمت موجودہ تلاش اور فلٹرز سے میل نہیں کھاتی۔</string>
     <string name="empty_all">ابھی تک کوئی ملازمت محفوظ نہیں ہوئی۔ “ابھی جانچیں” سے اسکین شروع کریں۔</string>
     <string name="empty_tab">آخری کامیاب اسکین میں اس زمرے میں کوئی ملازمت نہیں تھی۔</string>
+    <string name="favorites_subtitle">آپ کی نشان زد ملازمتیں ایک جگہ – GovJobs سے ہٹ جانے کے بعد بھی۔</string>
+    <string name="favorite_add">پسندیدہ میں شامل کریں</string>
+    <string name="favorite_remove">پسندیدہ سے ہٹائیں</string>
+    <string name="favorite_since">پسندیدہ میں شامل: %1$s</string>
+    <string name="favorite_removed">پسندیدہ سے ہٹا دی گئی۔</string>
+    <string name="undo">واپس لائیں</string>
+    <string name="empty_favorites">ابھی کوئی پسندیدہ ملازمت نہیں۔ کسی ملازمت کے ستارے پر ٹیپ کریں، وہ یہاں جمع ہو جائے گی۔</string>
     <string name="list_count">%1$d ملازمتیں · ترتیب: %2$s</string>
     <string name="filter_reset_all">سب ری سیٹ کریں</string>
     <string name="filter_intro">کئی فلٹر ملا کر استعمال کیے جا سکتے ہیں (AND)۔ انتخاب اس وقت تک برقرار رہتا ہے جب تک آپ اسے نہ بدلیں – نئے اسکین اور ایپ دوبارہ شروع ہونے کے بعد بھی۔</string>
@@ -226,10 +235,10 @@
     <string name="section_privacy">رازداری</string>
     <string name="privacy_text">کوئی اکاؤنٹ نہیں، کوئی ٹریکنگ SDK نہیں، کوئی اشتہار نہیں، کوئی کلاؤڈ ڈیٹا بیس نہیں۔ تمام ملازمتیں، اسکین کا تاریخچہ، لاگ اور ترتیبات صرف اسی آلے پر رہتی ہیں۔</string>
     <string name="section_database">ڈیٹا بیس</string>
-    <string name="db_text">ملازمتیں، اسنیپ شاٹس، اسکین کا تاریخچہ اور اسکین لاگ مکمل طور پر حذف کرتا ہے۔ اگلا اسکین نیا بنیادی ڈیٹا بناتا ہے۔</string>
+    <string name="db_text">ملازمتیں، پسندیدہ، اسنیپ شاٹس، اسکین کا تاریخچہ اور اسکین لاگ مکمل طور پر حذف کرتا ہے۔ اگلا اسکین نیا بنیادی ڈیٹا بناتا ہے۔</string>
     <string name="db_reset">ڈیٹا بیس ری سیٹ کریں</string>
     <string name="db_dialog_title">ڈیٹا بیس ری سیٹ کریں؟</string>
-    <string name="db_dialog_text">تمام محفوظ ملازمتیں، اسنیپ شاٹس، اسکین کا تاریخچہ اور اسکین لاگ مستقل طور پر حذف ہو جائیں گے۔ اسے واپس نہیں کیا جا سکتا۔</string>
+    <string name="db_dialog_text">تمام محفوظ ملازمتیں، پسندیدہ، اسنیپ شاٹس، اسکین کا تاریخچہ اور اسکین لاگ مستقل طور پر حذف ہو جائیں گے۔ اسے واپس نہیں کیا جا سکتا۔</string>
     <string name="db_confirm">مستقل طور پر حذف کریں</string>
     <string name="msg_db_reset">ڈیٹا بیس مکمل طور پر ری سیٹ ہو گیا۔</string>
     <string name="section_app">ایپ</string>
@@ -263,6 +272,7 @@
     <string name="ex_field">مضمون (اخذ شدہ)</string>
     <string name="ex_last_seen">GovJobs پر آخری بار دیکھی</string>
     <string name="ex_viewed">ایپ میں دیکھی گئی</string>
+    <string name="ex_favorite">پسندیدہ میں شامل</string>
     <string name="ex_url_hint">URL میں تاریخ کا اشارہ (اشاعت کی تاریخ نہیں)</string>
     <string name="ex_no_jobs">اس انتخاب میں کوئی ملازمت نہیں۔</string>
     <string name="ex_page">صفحہ %1$d</string>

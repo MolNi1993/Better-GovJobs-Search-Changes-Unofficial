@@ -137,9 +137,38 @@ data class LogEntryEntity(
     val message: String
 )
 
-/** A job together with its (optional) detail-page content, used by the UI and the full-text search. */
+/**
+ * One offer the user marked as a favourite. Added in DB v3.
+ *
+ * Deliberately a table of its own instead of a column in "jobs": a scan rewrites the job rows from
+ * the state it read when it started, so a mark set while a scan is running could get lost there.
+ */
+@Entity(
+    tableName = "favorites",
+    foreignKeys = [
+        ForeignKey(
+            entity = JobEntity::class,
+            parentColumns = ["identityKey"],
+            childColumns = ["identityKey"],
+            onDelete = ForeignKey.CASCADE
+        )
+    ]
+)
+data class FavoriteEntity(
+    @PrimaryKey val identityKey: String,
+    /** When the user marked the offer. */
+    val addedAt: Long
+)
+
+/**
+ * A job together with its (optional) detail-page content and favourite mark, used by the UI and the
+ * full-text search.
+ */
 data class JobWithDetail(
     @Embedded val job: JobEntity,
     @Relation(parentColumn = "identityKey", entityColumn = "identityKey")
-    val detail: JobDetailEntity?
+    val detail: JobDetailEntity?,
+    /** Null = not a favourite. */
+    @Relation(parentColumn = "identityKey", entityColumn = "identityKey")
+    val favorite: FavoriteEntity? = null
 )

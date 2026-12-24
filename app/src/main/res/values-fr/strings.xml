@@ -3,6 +3,7 @@
 <resources>
     <string name="nav_home">Accueil</string>
     <string name="nav_jobs">Offres</string>
+    <string name="nav_favorites">Favoris</string>
     <string name="nav_history">Historique</string>
     <string name="nav_settings">Paramètres</string>
     <string name="action_reset">Réinitialiser les saisies</string>
@@ -10,7 +11,7 @@
     <string name="action_debug_log">Journal de débogage</string>
     <string name="action_more">Plus d\'options</string>
     <string name="reset_dialog_title">Réinitialiser les saisies ?</string>
-    <string name="reset_dialog_text">La recherche, les filtres, le tri, le dossier de sortie et tous les paramètres reviennent à leur état initial. Les offres enregistrées, l\'historique et la langue sont conservés.</string>
+    <string name="reset_dialog_text">La recherche, les filtres, le tri, le dossier de sortie et tous les paramètres reviennent à leur état initial. Les offres enregistrées, les favoris, l\'historique et la langue sont conservés.</string>
     <string name="reset_confirm">Réinitialiser</string>
     <string name="reset_done">Saisies réinitialisées.</string>
     <string name="exit_dialog_title">Quitter l\'app ?</string>
@@ -88,6 +89,7 @@
     <string name="sort_title">Titre</string>
     <string name="sort_organisation">Ministère/administration</string>
     <string name="sort_group">Groupe de traitement/salaire</string>
+    <string name="sort_marked">Ajout récent</string>
     <string name="workload_full">Temps plein</string>
     <string name="workload_part">Temps partiel</string>
     <string name="workload_other">Autre tâche</string>
@@ -108,6 +110,13 @@
     <string name="empty_filtered">Aucune offre ne correspond à la recherche et aux filtres actuels.</string>
     <string name="empty_all">Aucune offre enregistrée pour l\'instant. Lancez une analyse avec « Vérifier maintenant ».</string>
     <string name="empty_tab">Aucune offre dans cette catégorie lors de la dernière analyse réussie.</string>
+    <string name="favorites_subtitle">Vos offres marquées au même endroit, même après leur disparition de GovJobs.</string>
+    <string name="favorite_add">Ajouter aux favoris</string>
+    <string name="favorite_remove">Retirer des favoris</string>
+    <string name="favorite_since">En favori depuis le %1$s</string>
+    <string name="favorite_removed">Retirée des favoris.</string>
+    <string name="undo">Annuler</string>
+    <string name="empty_favorites">Aucun favori pour l\'instant. Touchez l\'étoile d\'une offre pour la retrouver ici.</string>
     <string name="list_count">%1$d offre(s) · triées par %2$s</string>
     <string name="filter_reset_all">Tout réinitialiser</string>
     <string name="filter_intro">Plusieurs filtres peuvent être combinés (ET). La sélection est conservée jusqu\'à ce que vous la modifiiez – même après de nouvelles analyses et redémarrages.</string>
@@ -226,10 +235,10 @@
     <string name="section_privacy">Confidentialité</string>
     <string name="privacy_text">Pas de compte, pas de SDK de suivi, pas de publicité, pas de base de données dans le cloud. Toutes les offres, l\'historique, les journaux et les paramètres restent uniquement sur cet appareil.</string>
     <string name="section_database">Base de données</string>
-    <string name="db_text">Supprime entièrement les offres, instantanés, l\'historique et les journaux d\'analyse. La prochaine analyse crée une nouvelle base de référence.</string>
+    <string name="db_text">Supprime entièrement les offres, les favoris, les instantanés, l\'historique et les journaux d\'analyse. La prochaine analyse crée une nouvelle base de référence.</string>
     <string name="db_reset">Réinitialiser la base de données</string>
     <string name="db_dialog_title">Réinitialiser la base de données ?</string>
-    <string name="db_dialog_text">Toutes les offres, instantanés, historiques et journaux d\'analyse enregistrés sont supprimés définitivement. Cette action est irréversible.</string>
+    <string name="db_dialog_text">Toutes les offres, tous les favoris, instantanés, historiques et journaux d\'analyse enregistrés sont supprimés définitivement. Cette action est irréversible.</string>
     <string name="db_confirm">Supprimer définitivement</string>
     <string name="msg_db_reset">Base de données entièrement réinitialisée.</string>
     <string name="section_app">App</string>
@@ -263,6 +272,7 @@
     <string name="ex_field">Domaine d\'études (déduit)</string>
     <string name="ex_last_seen">Dernière présence sur GovJobs</string>
     <string name="ex_viewed">Consultée dans l\'app</string>
+    <string name="ex_favorite">En favori depuis</string>
     <string name="ex_url_hint">Indication de date dans l\'URL (pas une date de publication)</string>
     <string name="ex_no_jobs">Aucune offre dans cette sélection.</string>
     <string name="ex_page">Page %1$d</string>

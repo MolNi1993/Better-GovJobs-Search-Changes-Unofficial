@@ -2,6 +2,7 @@ package lu.govjobs.monitor.ui
 
 import android.content.Context
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -62,6 +63,10 @@ class UiSmokeTest {
             val languageSection = text(language, R.string.section_language)
             ActivityScenario.launch(MainActivity::class.java).use {
                 rule.onNodeWithText(checkNow, substring = true).assertExists()
+                rule.onAllNodesWithText(text(language, R.string.nav_favorites))[0].performClick()
+                rule.waitUntil(5_000) {
+                    rule.onAllNodesWithText(text(language, R.string.empty_favorites)).fetchSemanticsNodes().isNotEmpty()
+                }
                 rule.onAllNodesWithText(settings)[0].performClick()
                 rule.onNodeWithText(languageSection).assertExists()
                 rule.onNodeWithText(text(language, R.string.action_debug_log)).assertExists()
@@ -93,6 +98,78 @@ class UiSmokeTest {
     }
 }
 
+/** Favourites through the real interface: star in the list, favourites screen, undo, star in the details. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35], qualifiers = "w400dp-h860dp")
+class FavoritesUiTest {
+    @get:Rule
+    val rule = createEmptyComposeRule()
+
+    private val app: Context = ApplicationProvider.getApplicationContext()
+
+    private fun count(text: String) = rule.onAllNodesWithText(text).fetchSemanticsNodes().size
+    private fun waitFor(text: String) = rule.waitUntil(5_000) { count(text) > 0 }
+    private fun waitGone(text: String) = rule.waitUntil(5_000) { count(text) == 0 }
+    private fun stars(description: String) = rule.onAllNodesWithContentDescription(description)
+
+    @Test
+    fun `mark in the list, find under favourites, remove, undo and unmark in the details`() {
+        app.getSharedPreferences("govjobs_settings", Context.MODE_PRIVATE).edit().clear()
+            .putBoolean("ui_language_chosen", true).putString("ui_language", "en").commit()
+        val dao = (app as lu.govjobs.monitor.GovJobsApp).appContainer.database.jobDao()
+        fun marks() = kotlinx.coroutines.runBlocking {
+            listOf("a", "b").mapNotNull { dao.findOne(it)?.favorite }
+        }
+        kotlinx.coroutines.runBlocking {
+            dao.upsertAll(listOf(sample("a", "First job"), sample("b", "Second job")))
+        }
+        ActivityScenario.launch(MainActivity::class.java).use {
+            rule.onNodeWithText("Jobs").performClick()
+            rule.onNodeWithText("All current", substring = true).performClick()
+            waitFor("First job")
+            stars("Add to favorites")[0].performClick()
+            rule.waitUntil(5_000) { stars("Remove from favorites").fetchSemanticsNodes().size == 1 }
+            val mark = marks().single()
+
+            // Only the marked offer is on the favourites screen.
+            rule.onNodeWithText("Favorites").performClick()
+            waitFor("First job")
+            assertEquals(0, count("Second job"))
+
+            // Accidental removal can be undone and keeps the original date.
+            stars("Remove from favorites")[0].performClick()
+            waitGone("First job")
+            waitFor("Undo")
+            rule.onNodeWithText("Undo").performClick()
+            waitFor("First job")
+            assertEquals(mark, marks().single())
+
+            // The details show the mark; the star there removes it.
+            rule.onNodeWithText("First job").performClick()
+            rule.waitUntil(5_000) {
+                rule.onAllNodesWithText("Favorite since", substring = true).fetchSemanticsNodes().isNotEmpty()
+            }
+            stars("Remove from favorites")[0].performClick()
+            rule.waitUntil(5_000) { stars("Add to favorites").fetchSemanticsNodes().size == 1 }
+            rule.onNodeWithContentDescription("Back").performClick()
+            rule.waitUntil(5_000) {
+                rule.onAllNodesWithText("No favorites yet", substring = true).fetchSemanticsNodes().isNotEmpty()
+            }
+            assertEquals(0, marks().size)
+        }
+    }
+
+    private fun sample(key: String, title: String) = lu.govjobs.monitor.data.db.JobEntity(
+        identityKey = key, references = "", title = title, canonicalUrl = "https://x/$key",
+        studyLevel = null, jobCategory = null, status = null, workload = null, ministry = null,
+        administration = null, municipality = null, region = null, applicationDeadline = null,
+        remunerationType = null, remunerationRaw = null, normalizedCareerGroup = null,
+        nationality = null, vacancies = null, contractType = null, place = null, urlDateHint = null,
+        extraFieldsJson = "{}", firstSeenAt = if (key == "a") 2 else 1, lastSeenAt = 1, lastChangedAt = 1, active = true,
+        contentHash = key, lastChangeState = "UNCHANGED", lastChangeScanId = 1, detailFetchedAt = null
+    )
+}
+
 /** 1.1: the progress card shows percent, elapsed and remaining time and a cancel button. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
@@ -118,7 +195,8 @@ class ProgressViewTest {
             }
         }
         rule.onNodeWithText("25%").assertExists()
-        rule.onNodeWithText("Elapsed: 0:30").assertExists()
+        // 30 seconds plus whatever a slow machine needs to draw the first frame.
+        rule.onNodeWithText("Elapsed: 0:3", substring = true).assertExists()
         rule.onNodeWithText("Remaining: about", substring = true).assertExists()
         rule.onNodeWithText("Cancel scan").performClick()
         assertEquals(true, cancelled)

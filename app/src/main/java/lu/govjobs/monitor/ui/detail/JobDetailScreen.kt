@@ -14,6 +14,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.Alignment
@@ -39,9 +40,12 @@ import lu.govjobs.monitor.domain.FieldOfStudyLabels
 import lu.govjobs.monitor.domain.JobQuery
 import lu.govjobs.monitor.ui.common.rememberTexts
 import lu.govjobs.monitor.ui.common.EmptyState
+import lu.govjobs.monitor.ui.common.FavoriteButton
 import lu.govjobs.monitor.ui.common.Gap
 import lu.govjobs.monitor.ui.common.LabeledValue
 import lu.govjobs.monitor.ui.common.SectionCard
+import lu.govjobs.monitor.debug.DebugLog
+import lu.govjobs.monitor.ui.theme.favoriteGold
 import lu.govjobs.monitor.ui.theme.seenGreen
 
 @Composable
@@ -66,11 +70,25 @@ fun JobDetailScreen(
             .padding(horizontal = 16.dp)
     ) {
         Gap(8)
-        IconButton(onClick = onBack) {
-            Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = stringResource(R.string.back))
-        }
-
         val current = item
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            IconButton(onClick = onBack) {
+                Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = stringResource(R.string.back))
+            }
+            if (current != null) {
+                val marked = current.favorite != null
+                FavoriteButton(
+                    favorite = marked,
+                    onToggle = {
+                        scope.launch {
+                            if (marked) container.repository.removeFavorite(identityKey)
+                            else container.repository.addFavorite(identityKey)
+                            DebugLog.i("UI", "Favourite ${if (marked) "removed" else "added"}: $identityKey")
+                        }
+                    }
+                )
+            }
+        }
         if (current == null) {
             EmptyState(stringResource(R.string.detail_missing))
             return@Column
@@ -93,6 +111,22 @@ fun JobDetailScreen(
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.primary
         )
+        current.favorite?.let { mark ->
+            Gap(6)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    painterResource(R.drawable.ic_star),
+                    contentDescription = null,
+                    tint = favoriteGold(),
+                    modifier = Modifier.size(16.dp)
+                )
+                Text(
+                    "  " + stringResource(R.string.favorite_since, Dates.dateTime(mark.addedAt)),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = favoriteGold()
+                )
+            }
+        }
         Row(verticalAlignment = Alignment.CenterVertically) {
             val seenAt = job.seenAt
             if (seenAt != null) {

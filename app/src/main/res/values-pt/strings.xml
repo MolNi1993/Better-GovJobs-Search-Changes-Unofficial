@@ -3,6 +3,7 @@
 <resources>
     <string name="nav_home">Início</string>
     <string name="nav_jobs">Vagas</string>
+    <string name="nav_favorites">Favoritos</string>
     <string name="nav_history">Histórico</string>
     <string name="nav_settings">Definições</string>
     <string name="action_reset">Repor entradas</string>
@@ -10,7 +11,7 @@
     <string name="action_debug_log">Registo de depuração</string>
     <string name="action_more">Mais opções</string>
     <string name="reset_dialog_title">Repor entradas?</string>
-    <string name="reset_dialog_text">A pesquisa, os filtros, a ordenação, a pasta de saída e todas as definições voltam ao estado inicial. As vagas guardadas, o histórico e o idioma são mantidos.</string>
+    <string name="reset_dialog_text">A pesquisa, os filtros, a ordenação, a pasta de saída e todas as definições voltam ao estado inicial. As vagas guardadas, os favoritos, o histórico e o idioma são mantidos.</string>
     <string name="reset_confirm">Repor</string>
     <string name="reset_done">Entradas repostas.</string>
     <string name="exit_dialog_title">Sair da app?</string>
@@ -88,6 +89,7 @@
     <string name="sort_title">Título</string>
     <string name="sort_organisation">Ministério/administração</string>
     <string name="sort_group">Grupo de carreira/salarial</string>
+    <string name="sort_marked">Marcadas recentemente</string>
     <string name="workload_full">Tempo inteiro</string>
     <string name="workload_part">Tempo parcial</string>
     <string name="workload_other">Outro regime (tâche)</string>
@@ -108,6 +110,13 @@
     <string name="empty_filtered">Nenhuma vaga corresponde à pesquisa e aos filtros atuais.</string>
     <string name="empty_all">Ainda não há vagas guardadas. Inicie uma análise com «Verificar agora».</string>
     <string name="empty_tab">Não há vagas nesta categoria na última análise bem-sucedida.</string>
+    <string name="favorites_subtitle">As suas vagas marcadas num só lugar, mesmo depois de desaparecerem do GovJobs.</string>
+    <string name="favorite_add">Adicionar aos favoritos</string>
+    <string name="favorite_remove">Remover dos favoritos</string>
+    <string name="favorite_since">Nos favoritos desde %1$s</string>
+    <string name="favorite_removed">Removida dos favoritos.</string>
+    <string name="undo">Anular</string>
+    <string name="empty_favorites">Ainda não há favoritos. Toque na estrela de uma vaga para a reunir aqui.</string>
     <string name="list_count">%1$d vaga(s) · ordenadas por %2$s</string>
     <string name="filter_reset_all">Repor tudo</string>
     <string name="filter_intro">É possível combinar vários filtros (E). A seleção mantém-se até a alterar – também após novas análises e reinícios.</string>
@@ -226,10 +235,10 @@
     <string name="section_privacy">Privacidade</string>
     <string name="privacy_text">Sem conta, sem SDK de rastreio, sem publicidade, sem base de dados na nuvem. Todas as vagas, o histórico, os registos e as definições ficam apenas neste dispositivo.</string>
     <string name="section_database">Base de dados</string>
-    <string name="db_text">Elimina totalmente as vagas, instantâneos, o histórico e os registos de análise. A próxima análise cria uma nova base de referência.</string>
+    <string name="db_text">Elimina totalmente as vagas, os favoritos, os instantâneos, o histórico e os registos de análise. A próxima análise cria uma nova base de referência.</string>
     <string name="db_reset">Repor base de dados</string>
     <string name="db_dialog_title">Repor a base de dados?</string>
-    <string name="db_dialog_text">Todas as vagas, instantâneos, históricos e registos de análise guardados são eliminados definitivamente. Não é possível anular.</string>
+    <string name="db_dialog_text">Todas as vagas, favoritos, instantâneos, históricos e registos de análise guardados são eliminados definitivamente. Não é possível anular.</string>
     <string name="db_confirm">Eliminar definitivamente</string>
     <string name="msg_db_reset">Base de dados totalmente reposta.</string>
     <string name="section_app">App</string>
@@ -263,6 +272,7 @@
     <string name="ex_field">Área de estudo (deduzida)</string>
     <string name="ex_last_seen">Última vez vista no GovJobs</string>
     <string name="ex_viewed">Vista na app</string>
+    <string name="ex_favorite">Nos favoritos desde</string>
     <string name="ex_url_hint">Indicação de data no URL (não é data de publicação)</string>
     <string name="ex_no_jobs">Não há vagas nesta seleção.</string>
     <string name="ex_page">Página %1$d</string>

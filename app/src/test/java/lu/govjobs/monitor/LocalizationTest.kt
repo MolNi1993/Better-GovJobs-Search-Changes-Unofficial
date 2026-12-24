@@ -69,7 +69,7 @@ class LocalizationTest {
         assertEquals("Geaendert", ExportManager.fileKind("CHANGED", AppLanguage.DE))
         assertEquals("Changed", ExportManager.fileKind("CHANGED", AppLanguage.EN))
         AppLanguage.entries.forEach { lang ->
-            listOf("NEW", "CHANGED", "REAPPEARED", "REMOVED", "ALL", "LOG").forEach { kind ->
+            listOf("NEW", "CHANGED", "REAPPEARED", "REMOVED", "ALL", "FAVORITES", "LOG").forEach { kind ->
                 assertTrue(ExportManager.fileKind(kind, lang).all { it in 'A'..'Z' || it in 'a'..'z' })
             }
         }

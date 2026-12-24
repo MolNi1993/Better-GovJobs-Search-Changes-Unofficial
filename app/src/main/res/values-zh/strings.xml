@@ -3,6 +3,7 @@
 <resources>
     <string name="nav_home">首页</string>
     <string name="nav_jobs">职位</string>
+    <string name="nav_favorites">收藏</string>
     <string name="nav_history">记录</string>
     <string name="nav_settings">设置</string>
     <string name="action_reset">重置输入</string>
@@ -10,7 +11,7 @@
     <string name="action_debug_log">调试日志</string>
     <string name="action_more">更多选项</string>
     <string name="reset_dialog_title">重置输入？</string>
-    <string name="reset_dialog_text">搜索、筛选、排序、输出文件夹和所有设置都将恢复为初始状态。已保存的职位、记录和语言会保留。</string>
+    <string name="reset_dialog_text">搜索、筛选、排序、输出文件夹和所有设置都将恢复为初始状态。已保存的职位、收藏、记录和语言会保留。</string>
     <string name="reset_confirm">重置</string>
     <string name="reset_done">输入已重置。</string>
     <string name="exit_dialog_title">退出应用？</string>
@@ -88,6 +89,7 @@
     <string name="sort_title">标题</string>
     <string name="sort_organisation">部门/机构</string>
     <string name="sort_group">职级/薪资组</string>
+    <string name="sort_marked">最近收藏</string>
     <string name="workload_full">全职</string>
     <string name="workload_part">兼职</string>
     <string name="workload_other">其他工作量（tâche）</string>
@@ -108,6 +110,13 @@
     <string name="empty_filtered">没有符合当前搜索和筛选条件的职位。</string>
     <string name="empty_all">尚未保存任何职位。请点击“立即检查”开始扫描。</string>
     <string name="empty_tab">上次成功扫描中，此类别没有职位。</string>
+    <string name="favorites_subtitle">您收藏的职位都在这里，即使它们已从 GovJobs 上消失。</string>
+    <string name="favorite_add">添加到收藏</string>
+    <string name="favorite_remove">从收藏中移除</string>
+    <string name="favorite_since">收藏于 %1$s</string>
+    <string name="favorite_removed">已从收藏中移除。</string>
+    <string name="undo">撤销</string>
+    <string name="empty_favorites">还没有收藏。点按职位上的星标，即可将其收集到这里。</string>
     <string name="list_count">%1$d 个职位 · 按%2$s排序</string>
     <string name="filter_reset_all">全部重置</string>
     <string name="filter_intro">可以组合多个筛选条件（且）。所选内容会一直保留，直到你更改为止——新的扫描和重启应用后也不变。</string>
@@ -226,10 +235,10 @@
     <string name="section_privacy">隐私</string>
     <string name="privacy_text">无需账户，无跟踪 SDK，无广告，无云端数据库。所有职位、扫描记录、日志和设置都只保存在本设备上。</string>
     <string name="section_database">数据库</string>
-    <string name="db_text">彻底删除职位、快照、扫描记录和扫描日志。下次扫描会建立新的基准数据。</string>
+    <string name="db_text">彻底删除职位、收藏、快照、扫描记录和扫描日志。下次扫描会建立新的基准数据。</string>
     <string name="db_reset">重置数据库</string>
     <string name="db_dialog_title">重置数据库？</string>
-    <string name="db_dialog_text">所有已保存的职位、快照、扫描记录和扫描日志都将被永久删除。此操作无法撤销。</string>
+    <string name="db_dialog_text">所有已保存的职位、收藏、快照、扫描记录和扫描日志都将被永久删除。此操作无法撤销。</string>
     <string name="db_confirm">永久删除</string>
     <string name="msg_db_reset">数据库已完全重置。</string>
     <string name="section_app">应用</string>
@@ -263,6 +272,7 @@
     <string name="ex_field">专业方向（推断）</string>
     <string name="ex_last_seen">最后一次在 GovJobs 上看到</string>
     <string name="ex_viewed">在应用中查看</string>
+    <string name="ex_favorite">收藏时间</string>
     <string name="ex_url_hint">网址中的日期提示（不是发布日期）</string>
     <string name="ex_no_jobs">此选择中没有职位。</string>
     <string name="ex_page">第 %1$d 页</string>

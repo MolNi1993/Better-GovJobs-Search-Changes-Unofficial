@@ -6,13 +6,13 @@
 
 <p align="center">
   <b>Auf einen Blick sehen, welche öffentlichen Stellenangebote in Luxemburg neu, geändert oder verschwunden sind.</b><br>
-  Änderungserkennung · Lokale Suche & Filter · TXT/PDF-Export · 11 Sprachen
+  Änderungserkennung · Favoriten · Lokale Suche & Filter · TXT/PDF-Export · 11 Sprachen
 </p>
 
 <p align="center">
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-blue"></a>
   <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B-3DDC84">
-  <a href="../../releases/latest"><img alt="Version 5.0" src="https://img.shields.io/badge/Version-5.0-success"></a>
+  <a href="../../releases/latest"><img alt="Version 6.0" src="https://img.shields.io/badge/Version-6.0-success"></a>
   <img alt="Internet: govjobs.public.lu only" src="https://img.shields.io/badge/Internet-govjobs.public.lu%20only-lightgrey">
 </p>
 
@@ -34,9 +34,10 @@ Eine unabhängige Android-App für **govjobs.public.lu**, das luxemburgische Por
 ## Bildschirmfotos
 
 <p align="center">
-  <img src="docs/screenshots/de/1-home.png" width="260" alt="Startseite">
-  <img src="docs/screenshots/de/2-jobs.png" width="260" alt="Liste der neuen Stellen">
-  <img src="docs/screenshots/de/3-detail.png" width="260" alt="Stellendetails">
+  <img src="docs/screenshots/de/1-home.png" width="200" alt="Startseite">
+  <img src="docs/screenshots/de/2-jobs.png" width="200" alt="Liste der neuen Stellen">
+  <img src="docs/screenshots/de/3-favorites.png" width="200" alt="Favoriten">
+  <img src="docs/screenshots/de/4-detail.png" width="200" alt="Stellendetails">
 </p>
 
 <p align="center"><sub>Bildschirmfotos mit erfundenen Beispieldaten.</sub></p>
@@ -45,6 +46,7 @@ Eine unabhängige Android-App für **govjobs.public.lu**, das luxemburgische Por
 
 - **Verlässlicher Vergleich** – Stellen werden an ihren GovJobs-Referenznummern und einem Inhalts-Hash erkannt. Ein fehlgeschlagener oder unvollständiger Scan verändert nie deine Daten, und eine geänderte Website-Struktur wird gemeldet, statt alle Stellen als verschwunden anzuzeigen.
 - **Reiter** Neu · Geändert · Wieder erschienen · Verschwunden · Alle aktuellen, dazu eine lokale, akzentunabhängige Suche.
+- **Favoriten** – ein Tipp auf den Stern sammelt eine Stelle in einer eigenen Liste mit eigener Suche, eigenen Filtern, eigener Sortierung und Export. Favoriten bleiben dort, auch wenn die Stelle auf GovJobs verschwunden ist.
 - **Filter**, die bleiben, bis du sie änderst: Laufbahn-/Gehaltsgruppe, Voll- oder Teilzeit, Abschlussniveau, **Fachrichtung des Abschlussdiploms** (aus der Detailseite abgeleitet), Ministerium, Verwaltung oder Gemeinde, Kategorie, Status, Vertragsart, Nationalität, Region.
 - **Stellendetails** mit allen Feldern und Abschnitten der Detailseite, Gesehen-Markierung und Knopf zum Öffnen auf GovJobs.
 - **Export** der angezeigten Liste als TXT oder PDF, kompakt oder mit allen Details.

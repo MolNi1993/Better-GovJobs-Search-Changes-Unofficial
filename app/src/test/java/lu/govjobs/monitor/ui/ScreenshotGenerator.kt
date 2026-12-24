@@ -75,16 +75,17 @@ class ScreenshotGenerator {
                 rule.onNodeWithText(res.getString(R.string.nav_jobs)).performClick()
                 rule.waitUntil(10_000) { rule.onAllNodesWithText(TITLE_1).fetchSemanticsNodes().isNotEmpty() }
                 save(File(dir, "2-jobs.png"))
+                rule.onNodeWithText(res.getString(R.string.nav_favorites)).performClick()
+                rule.waitUntil(10_000) { rule.onAllNodesWithText(TITLE_REMOVED).fetchSemanticsNodes().isNotEmpty() }
+                save(File(dir, "3-favorites.png"))
                 rule.onNodeWithText(TITLE_1).performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
                 val open = res.getString(R.string.open_govjobs)
                 rule.waitUntil(10_000) { rule.onAllNodesWithText(open, substring = true).fetchSemanticsNodes().isNotEmpty() }
-                save(File(dir, "3-detail.png"))
+                save(File(dir, "4-detail.png"))
                 rule.onNodeWithContentDescription(res.getString(R.string.back)).performClick()
             }
             // Opening the offer marked it as seen; reset so every language shows the same list.
             runBlocking { (app as GovJobsApp).appContainer.repository.markUnseen("ref:X26000101") }
-            run {
-            }
         }
         icon(File(out, "icon.png"))
     }
@@ -125,7 +126,8 @@ class ScreenshotGenerator {
             Sample("Gestionnaire administratif (m/f) – Service des marchés publics (X26000102)", "X26000102", "Ministère de la Mobilité et des Travaux publics", "Administration des bâtiments publics", "B1", "22/01/2027", "NEW", now - hour),
             Sample("Informaticien (m/f) – Développement d'applications (X26000103)", "X26000103", "Ministère de la Digitalisation", "Centre des technologies de l'information de l'État", "A2", "29/01/2027", "NEW", now - 2 * hour),
             Sample("Éducateur gradué (m/f) – Maison relais (X26000104)", "X26000104", null, "Commune exemple", "B1", "05/02/2027", "NEW", now - 3 * hour),
-            Sample("Agent technique (m/f) – Entretien des espaces verts (X26000105)", "X26000105", "Ministère de l'Environnement, du Climat et de la Biodiversité", "Administration de la nature et des forêts", "C1", "12/02/2027", "CHANGED", now - 50 * hour)
+            Sample("Agent technique (m/f) – Entretien des espaces verts (X26000105)", "X26000105", "Ministère de l'Environnement, du Climat et de la Biodiversité", "Administration de la nature et des forêts", "C1", "12/02/2027", "CHANGED", now - 50 * hour),
+            Sample(TITLE_REMOVED, "X26000106", "Ministère de la Culture", "Archives nationales", "A2", "18/12/2026", "REMOVED", now - 60_000)
         )
         samples.forEach { s ->
             val key = "ref:${s.ref}"
@@ -140,7 +142,7 @@ class ScreenshotGenerator {
                         region = "Centre", applicationDeadline = s.deadline, remunerationType = "Groupe d'indemnité",
                         remunerationRaw = s.group, normalizedCareerGroup = s.group, nationality = "Luxembourgeoise",
                         vacancies = "1", contractType = "CDI", place = "Luxembourg", urlDateHint = null, extraFieldsJson = "{}",
-                        firstSeenAt = s.seen, lastSeenAt = now - 60_000, lastChangedAt = s.seen, active = true,
+                        firstSeenAt = s.seen, lastSeenAt = now - 60_000, lastChangedAt = s.seen, active = s.state != "REMOVED",
                         contentHash = "sample-${s.ref}", lastChangeState = s.state, lastChangeScanId = scanId,
                         detailFetchedAt = now - 60_000
                     )
@@ -162,6 +164,10 @@ class ScreenshotGenerator {
             )
             db.scanDao().insertSnapshotEntries(listOf(SnapshotEntryEntity(scanId, key, "sample-${s.ref}")))
         }
+        // Three favourites, one of them no longer on GovJobs.
+        listOf("X26000106" to 96, "X26000103" to 20, "X26000101" to 1).forEach { (ref, hoursAgo) ->
+            db.jobDao().addFavorite("ref:$ref", now - hoursAgo * hour)
+        }
     }
 
     private data class Sample(
@@ -171,5 +177,6 @@ class ScreenshotGenerator {
 
     private companion object {
         const val TITLE_1 = "Juriste (m/f) – Direction de la fiscalité (X26000101)"
+        const val TITLE_REMOVED = "Archiviste (m/f) – Gestion des fonds (X26000106)"
     }
 }

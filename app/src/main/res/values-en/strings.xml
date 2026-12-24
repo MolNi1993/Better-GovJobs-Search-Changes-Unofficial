@@ -3,6 +3,7 @@
 <resources>
     <string name="nav_home">Home</string>
     <string name="nav_jobs">Jobs</string>
+    <string name="nav_favorites">Favorites</string>
     <string name="nav_history">History</string>
     <string name="nav_settings">Settings</string>
     <string name="action_reset">Reset inputs</string>
@@ -10,7 +11,7 @@
     <string name="action_debug_log">Debug log</string>
     <string name="action_more">More options</string>
     <string name="reset_dialog_title">Reset inputs?</string>
-    <string name="reset_dialog_text">Search, filters, sort order, output folder and all settings return to their defaults. Saved jobs, history and the language are kept.</string>
+    <string name="reset_dialog_text">Search, filters, sort order, output folder and all settings return to their defaults. Saved jobs, favorites, history and the language are kept.</string>
     <string name="reset_confirm">Reset</string>
     <string name="reset_done">Inputs reset.</string>
     <string name="exit_dialog_title">Exit the app?</string>
@@ -88,6 +89,7 @@
     <string name="sort_title">Title</string>
     <string name="sort_organisation">Ministry/administration</string>
     <string name="sort_group">Career/salary group</string>
+    <string name="sort_marked">Recently marked</string>
     <string name="workload_full">Full time</string>
     <string name="workload_part">Part time</string>
     <string name="workload_other">Other (tâche)</string>
@@ -108,6 +110,13 @@
     <string name="empty_filtered">No job matches the current search and filters.</string>
     <string name="empty_all">No jobs saved yet. Start a scan with \"Check now\".</string>
     <string name="empty_tab">No jobs in this category in the last successful scan.</string>
+    <string name="favorites_subtitle">Your marked jobs in one place – even after they disappear from GovJobs.</string>
+    <string name="favorite_add">Add to favorites</string>
+    <string name="favorite_remove">Remove from favorites</string>
+    <string name="favorite_since">Favorite since %1$s</string>
+    <string name="favorite_removed">Removed from favorites.</string>
+    <string name="undo">Undo</string>
+    <string name="empty_favorites">No favorites yet. Tap the star on a job to collect it here.</string>
     <string name="list_count">%1$d job(s) · sorted by %2$s</string>
     <string name="filter_reset_all">Reset all</string>
     <string name="filter_intro">Several filters can be combined (AND). The selection is kept until you change it – across new scans and app restarts.</string>
@@ -226,10 +235,10 @@
     <string name="section_privacy">Privacy</string>
     <string name="privacy_text">No account, no tracking SDKs, no ads, no cloud database. All jobs, scan history, logs and settings stay on this device only.</string>
     <string name="section_database">Database</string>
-    <string name="db_text">Fully deletes jobs, snapshots, scan history and scan logs. The next scan creates a new baseline.</string>
+    <string name="db_text">Fully deletes jobs, favorites, snapshots, scan history and scan logs. The next scan creates a new baseline.</string>
     <string name="db_reset">Reset database</string>
     <string name="db_dialog_title">Reset database?</string>
-    <string name="db_dialog_text">All saved jobs, snapshots, scan history and scan logs are deleted permanently. This cannot be undone.</string>
+    <string name="db_dialog_text">All saved jobs, favorites, snapshots, scan history and scan logs are deleted permanently. This cannot be undone.</string>
     <string name="db_confirm">Delete permanently</string>
     <string name="msg_db_reset">Database fully reset.</string>
     <string name="section_app">App</string>
@@ -263,6 +272,7 @@
     <string name="ex_field">Field of study (derived)</string>
     <string name="ex_last_seen">Last seen on GovJobs</string>
     <string name="ex_viewed">Viewed in the app</string>
+    <string name="ex_favorite">Favorite since</string>
     <string name="ex_url_hint">Date hint from the URL (not a publication date)</string>
     <string name="ex_no_jobs">No jobs in this selection.</string>
     <string name="ex_page">Page %1$d</string>

@@ -55,26 +55,38 @@ class SettingsRepository(context: Context) {
         prefs.edit()
             .remove(KEY_LIST_FILTER)
             .remove(KEY_LIST_SORT)
+            .remove(KEY_FAVORITES_FILTER)
+            .remove(KEY_FAVORITES_SORT)
             .apply()
         update { AppSettings() }
     }
 
-    /** Last filter selection, flattened to "field<SEP>value" strings. Kept until the user changes it. */
-    fun loadListFilter(): List<String> = prefs.getStringSet(KEY_LIST_FILTER, null)?.toList().orEmpty()
+    /**
+     * Last filter selection, flattened to "field<SEP>value" strings. Kept until the user changes it.
+     * The favourites have their own filter and sort order, so a filter set in the job list never
+     * hides a favourite.
+     */
+    fun loadListFilter(favorites: Boolean): List<String> =
+        prefs.getStringSet(filterKey(favorites), null)?.toList().orEmpty()
 
-    fun saveListFilter(entries: Collection<String>) {
-        prefs.edit().putStringSet(KEY_LIST_FILTER, HashSet(entries)).apply()
+    fun saveListFilter(favorites: Boolean, entries: Collection<String>) {
+        prefs.edit().putStringSet(filterKey(favorites), HashSet(entries)).apply()
     }
 
-    fun loadListSort(): String? = prefs.getString(KEY_LIST_SORT, null)
+    fun loadListSort(favorites: Boolean): String? = prefs.getString(sortKey(favorites), null)
 
-    fun saveListSort(name: String) {
-        prefs.edit().putString(KEY_LIST_SORT, name).apply()
+    fun saveListSort(favorites: Boolean, name: String) {
+        prefs.edit().putString(sortKey(favorites), name).apply()
     }
+
+    private fun filterKey(favorites: Boolean) = if (favorites) KEY_FAVORITES_FILTER else KEY_LIST_FILTER
+    private fun sortKey(favorites: Boolean) = if (favorites) KEY_FAVORITES_SORT else KEY_LIST_SORT
 
     private companion object {
         const val KEY_LIST_FILTER = "list_filter"
         const val KEY_LIST_SORT = "list_sort"
+        const val KEY_FAVORITES_FILTER = "favorites_filter"
+        const val KEY_FAVORITES_SORT = "favorites_sort"
         const val KEY_AUTO_SCAN = "auto_scan_on_open"
         const val KEY_MARK_ALL_NEW = "mark_all_new_first_import"
         const val KEY_DETAILS_BASELINE = "details_on_baseline"

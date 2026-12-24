@@ -6,13 +6,13 @@
 
 <p align="center">
   <b>एक नज़र में देखें कि लक्ज़मबर्ग की कौन-सी सरकारी नौकरियाँ नई हैं, बदली हैं या हट गई हैं।</b><br>
-  बदलाव की पहचान · स्थानीय खोज और फ़िल्टर · TXT/PDF एक्सपोर्ट · 11 भाषाएँ
+  बदलाव की पहचान · पसंदीदा · स्थानीय खोज और फ़िल्टर · TXT/PDF एक्सपोर्ट · 11 भाषाएँ
 </p>
 
 <p align="center">
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-blue"></a>
   <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B-3DDC84">
-  <a href="../../releases/latest"><img alt="Version 5.0" src="https://img.shields.io/badge/Version-5.0-success"></a>
+  <a href="../../releases/latest"><img alt="Version 6.0" src="https://img.shields.io/badge/Version-6.0-success"></a>
   <img alt="Internet: govjobs.public.lu only" src="https://img.shields.io/badge/Internet-govjobs.public.lu%20only-lightgrey">
 </p>
 
@@ -34,9 +34,10 @@
 ## स्क्रीनशॉट
 
 <p align="center">
-  <img src="docs/screenshots/hi/1-home.png" width="260" alt="होम स्क्रीन">
-  <img src="docs/screenshots/hi/2-jobs.png" width="260" alt="नई नौकरियों की सूची">
-  <img src="docs/screenshots/hi/3-detail.png" width="260" alt="नौकरी का विवरण">
+  <img src="docs/screenshots/hi/1-home.png" width="200" alt="होम स्क्रीन">
+  <img src="docs/screenshots/hi/2-jobs.png" width="200" alt="नई नौकरियों की सूची">
+  <img src="docs/screenshots/hi/3-favorites.png" width="200" alt="पसंदीदा">
+  <img src="docs/screenshots/hi/4-detail.png" width="200" alt="नौकरी का विवरण">
 </p>
 
 <p align="center"><sub>स्क्रीनशॉट में काल्पनिक उदाहरण डेटा है।</sub></p>
@@ -45,6 +46,7 @@
 
 - **भरोसेमंद तुलना** – नौकरियों को GovJobs संदर्भ संख्या और सामग्री हैश से पहचाना जाता है। विफल या अधूरा स्कैन आपका डेटा कभी नहीं बदलता, और वेबसाइट की संरचना बदलने पर सभी नौकरियों को हटा हुआ दिखाने के बजाय त्रुटि बताई जाती है।
 - **टैब** नई · बदली हुई · फिर से आईं · हटाई गई · सभी मौजूदा, साथ में लहजे-चिह्नों को अनदेखा करने वाली स्थानीय खोज।
+- **पसंदीदा** – किसी नौकरी के तारे पर टैप करें और वह एक अलग सूची में जुड़ जाती है, जिसकी अपनी खोज, फ़िल्टर, क्रम और एक्सपोर्ट है। GovJobs से हट जाने के बाद भी पसंदीदा नौकरियाँ वहीं रहती हैं।
 - **फ़िल्टर** जो तब तक बने रहते हैं जब तक आप उन्हें न बदलें: करियर/वेतन समूह, पूर्णकालिक या अंशकालिक, शिक्षा स्तर, **डिप्लोमा का अध्ययन क्षेत्र** (विवरण पेज से निकाला गया), मंत्रालय, प्रशासन या नगरपालिका, श्रेणी, स्थिति, अनुबंध प्रकार, राष्ट्रीयता, क्षेत्र।
 - **नौकरी का विवरण** विवरण पेज के सभी फ़ील्ड और खंडों, “देखी गई” चिह्न और GovJobs पर खोलने के बटन के साथ।
 - मौजूदा सूची का **एक्सपोर्ट** TXT या PDF में, संक्षिप्त या पूरे विवरण के साथ।

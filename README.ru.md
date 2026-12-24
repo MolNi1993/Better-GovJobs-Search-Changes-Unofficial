@@ -6,13 +6,13 @@
 
 <p align="center">
   <b>Сразу видно, какие государственные вакансии в Люксембурге новые, изменились или исчезли.</b><br>
-  Отслеживание изменений · Локальный поиск и фильтры · Экспорт TXT/PDF · 11 языков
+  Отслеживание изменений · Избранное · Локальный поиск и фильтры · Экспорт TXT/PDF · 11 языков
 </p>
 
 <p align="center">
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-blue"></a>
   <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B-3DDC84">
-  <a href="../../releases/latest"><img alt="Version 5.0" src="https://img.shields.io/badge/Version-5.0-success"></a>
+  <a href="../../releases/latest"><img alt="Version 6.0" src="https://img.shields.io/badge/Version-6.0-success"></a>
   <img alt="Internet: govjobs.public.lu only" src="https://img.shields.io/badge/Internet-govjobs.public.lu%20only-lightgrey">
 </p>
 
@@ -34,9 +34,10 @@
 ## Скриншоты
 
 <p align="center">
-  <img src="docs/screenshots/ru/1-home.png" width="260" alt="Главный экран">
-  <img src="docs/screenshots/ru/2-jobs.png" width="260" alt="Список новых вакансий">
-  <img src="docs/screenshots/ru/3-detail.png" width="260" alt="Подробности вакансии">
+  <img src="docs/screenshots/ru/1-home.png" width="200" alt="Главный экран">
+  <img src="docs/screenshots/ru/2-jobs.png" width="200" alt="Список новых вакансий">
+  <img src="docs/screenshots/ru/3-favorites.png" width="200" alt="Избранное">
+  <img src="docs/screenshots/ru/4-detail.png" width="200" alt="Подробности вакансии">
 </p>
 
 <p align="center"><sub>Скриншоты с вымышленными примерами данных.</sub></p>
@@ -45,6 +46,7 @@
 
 - **Надёжное сравнение** — вакансии распознаются по номерам GovJobs и хешу содержимого. Неудачная или неполная проверка никогда не меняет ваши данные, а изменение структуры сайта сообщается как ошибка, а не показывается как исчезновение всех вакансий.
 - **Вкладки** Новые · Изменённые · Снова появились · Исчезнувшие · Все текущие, а также локальный поиск без учёта диакритики.
+- **Избранное** — нажмите на звезду, и вакансия попадёт в отдельный список со своим поиском, фильтрами, сортировкой и экспортом. Избранные вакансии остаются в нём, даже если они исчезли с GovJobs.
 - **Фильтры**, которые сохраняются, пока вы их не измените: карьерная/зарплатная группа, полная или частичная занятость, уровень образования, **специальность диплома** (определяется по странице с деталями), министерство, ведомство или коммуна, категория, статус, тип договора, гражданство, регион.
 - **Подробности** со всеми полями и разделами страницы вакансии, отметкой «просмотрено» и кнопкой открытия на GovJobs.
 - **Экспорт** текущего списка в TXT или PDF, кратко или со всеми деталями.

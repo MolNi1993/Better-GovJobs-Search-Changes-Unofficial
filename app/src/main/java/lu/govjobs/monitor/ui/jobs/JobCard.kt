@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -26,6 +27,7 @@ import lu.govjobs.monitor.data.db.JobWithDetail
 import lu.govjobs.monitor.data.export.Dates
 import lu.govjobs.monitor.domain.ChangeState
 import lu.govjobs.monitor.domain.JobQuery
+import lu.govjobs.monitor.ui.common.FavoriteButton
 import lu.govjobs.monitor.ui.common.Gap
 import lu.govjobs.monitor.ui.theme.seenGreen
 
@@ -33,6 +35,7 @@ import lu.govjobs.monitor.ui.theme.seenGreen
 fun JobCard(
     item: JobWithDetail,
     onClick: () -> Unit,
+    onToggleFavorite: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val job = item.job
@@ -52,39 +55,49 @@ fun JobCard(
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Column(Modifier.padding(14.dp)) {
-            if (seenAt != null) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        painterResource(R.drawable.ic_check_circle),
-                        contentDescription = null,
-                        tint = seenGreen(),
-                        modifier = Modifier.size(16.dp)
-                    )
+            // The offset lines the star up with the card's padding despite its 48 dp touch target.
+            Row(verticalAlignment = Alignment.Top) {
+                Column(Modifier.weight(1f)) {
+                    if (seenAt != null) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(
+                                painterResource(R.drawable.ic_check_circle),
+                                contentDescription = null,
+                                tint = seenGreen(),
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Text(
+                                "  " + stringResource(R.string.seen_at, Dates.dateTime(seenAt)),
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.SemiBold,
+                                color = seenGreen()
+                            )
+                        }
+                        Gap(6)
+                    }
                     Text(
-                        "  " + stringResource(R.string.seen_at, Dates.dateTime(seenAt)),
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        color = seenGreen()
+                        job.title,
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold
                     )
+                    Gap(6)
+                    Text(
+                        JobQuery.organisationOf(item),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    if (job.ministry != null && job.administration != null && job.ministry != job.administration) {
+                        Text(
+                            job.ministry,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                 }
-                Gap(6)
-            }
-            Text(
-                job.title,
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.SemiBold
-            )
-            Gap(6)
-            Text(
-                JobQuery.organisationOf(item),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            if (job.ministry != null && job.administration != null && job.ministry != job.administration) {
-                Text(
-                    job.ministry,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                FavoriteButton(
+                    favorite = item.favorite != null,
+                    onToggle = onToggleFavorite,
+                    modifier = Modifier.offset(x = 10.dp, y = (-10).dp)
                 )
             }
             Gap(8)

@@ -6,13 +6,13 @@
 
 <p align="center">
   <b>Voyez d'un coup d'œil quelles offres d'emploi public au Luxembourg sont nouvelles, modifiées ou disparues.</b><br>
-  Détection des changements · Recherche et filtres locaux · Export TXT/PDF · 11 langues
+  Détection des changements · Favoris · Recherche et filtres locaux · Export TXT/PDF · 11 langues
 </p>
 
 <p align="center">
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-blue"></a>
   <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B-3DDC84">
-  <a href="../../releases/latest"><img alt="Version 5.0" src="https://img.shields.io/badge/Version-5.0-success"></a>
+  <a href="../../releases/latest"><img alt="Version 6.0" src="https://img.shields.io/badge/Version-6.0-success"></a>
   <img alt="Internet: govjobs.public.lu only" src="https://img.shields.io/badge/Internet-govjobs.public.lu%20only-lightgrey">
 </p>
 
@@ -34,9 +34,10 @@ Une app Android indépendante pour **govjobs.public.lu**, le portail luxembourge
 ## Captures d'écran
 
 <p align="center">
-  <img src="docs/screenshots/fr/1-home.png" width="260" alt="Écran d'accueil">
-  <img src="docs/screenshots/fr/2-jobs.png" width="260" alt="Liste des nouvelles offres">
-  <img src="docs/screenshots/fr/3-detail.png" width="260" alt="Détails d'une offre">
+  <img src="docs/screenshots/fr/1-home.png" width="200" alt="Écran d'accueil">
+  <img src="docs/screenshots/fr/2-jobs.png" width="200" alt="Liste des nouvelles offres">
+  <img src="docs/screenshots/fr/3-favorites.png" width="200" alt="Favoris">
+  <img src="docs/screenshots/fr/4-detail.png" width="200" alt="Détails d'une offre">
 </p>
 
 <p align="center"><sub>Captures d'écran avec des données d'exemple inventées.</sub></p>
@@ -45,6 +46,7 @@ Une app Android indépendante pour **govjobs.public.lu**, le portail luxembourge
 
 - **Comparaison fiable** – les offres sont reconnues par leurs numéros de référence GovJobs et une empreinte du contenu. Une analyse échouée ou incomplète ne modifie jamais vos données, et un changement de structure du site est signalé au lieu d'afficher toutes les offres comme disparues.
 - **Onglets** Nouvelles · Modifiées · Réapparues · Disparues · Toutes les actuelles, et une recherche locale insensible aux accents.
+- **Favoris** – touchez l'étoile d'une offre pour la retrouver dans une liste à part, avec sa propre recherche, ses filtres, son tri et son export. Les favoris y restent même après la disparition de l'offre sur GovJobs.
 - **Filtres** conservés jusqu'à ce que vous les changiez : groupe de traitement/salaire, temps plein ou partiel, niveau d'études, **domaine d'études du diplôme** (déduit de la page de détail), ministère, administration ou commune, catégorie, statut, type de contrat, nationalité, région.
 - **Détails** avec tous les champs et rubriques de la page de détail, un marquage « vue » et un bouton pour ouvrir l'offre sur GovJobs.
 - **Export** de la liste affichée en TXT ou PDF, compact ou avec tous les détails.

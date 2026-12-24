@@ -3,6 +3,7 @@
 <resources>
     <string name="nav_home">Inicio</string>
     <string name="nav_jobs">Ofertas</string>
+    <string name="nav_favorites">Favoritos</string>
     <string name="nav_history">Historial</string>
     <string name="nav_settings">Ajustes</string>
     <string name="action_reset">Restablecer entradas</string>
@@ -10,7 +11,7 @@
     <string name="action_debug_log">Registro de depuración</string>
     <string name="action_more">Más opciones</string>
     <string name="reset_dialog_title">¿Restablecer entradas?</string>
-    <string name="reset_dialog_text">La búsqueda, los filtros, el orden, la carpeta de salida y todos los ajustes vuelven a su estado inicial. Las ofertas guardadas, el historial y el idioma se conservan.</string>
+    <string name="reset_dialog_text">La búsqueda, los filtros, el orden, la carpeta de salida y todos los ajustes vuelven a su estado inicial. Las ofertas guardadas, los favoritos, el historial y el idioma se conservan.</string>
     <string name="reset_confirm">Restablecer</string>
     <string name="reset_done">Entradas restablecidas.</string>
     <string name="exit_dialog_title">¿Salir de la app?</string>
@@ -88,6 +89,7 @@
     <string name="sort_title">Título</string>
     <string name="sort_organisation">Ministerio/administración</string>
     <string name="sort_group">Grupo de carrera/salarial</string>
+    <string name="sort_marked">Marcadas recientemente</string>
     <string name="workload_full">Jornada completa</string>
     <string name="workload_part">Jornada parcial</string>
     <string name="workload_other">Otra jornada (tâche)</string>
@@ -108,6 +110,13 @@
     <string name="empty_filtered">Ninguna oferta coincide con la búsqueda y los filtros actuales.</string>
     <string name="empty_all">Aún no hay ofertas guardadas. Inicia un análisis con «Comprobar ahora».</string>
     <string name="empty_tab">No hay ofertas en esta categoría en el último análisis correcto.</string>
+    <string name="favorites_subtitle">Tus ofertas marcadas en un solo lugar, aunque desaparezcan de GovJobs.</string>
+    <string name="favorite_add">Añadir a favoritos</string>
+    <string name="favorite_remove">Quitar de favoritos</string>
+    <string name="favorite_since">En favoritos desde %1$s</string>
+    <string name="favorite_removed">Quitada de favoritos.</string>
+    <string name="undo">Deshacer</string>
+    <string name="empty_favorites">Aún no hay favoritos. Toca la estrella de una oferta para reunirla aquí.</string>
     <string name="list_count">%1$d oferta(s) · ordenadas por %2$s</string>
     <string name="filter_reset_all">Restablecer todo</string>
     <string name="filter_intro">Se pueden combinar varios filtros (Y). La selección se conserva hasta que la cambies, incluso tras nuevos análisis y reinicios.</string>
@@ -226,10 +235,10 @@
     <string name="section_privacy">Privacidad</string>
     <string name="privacy_text">Sin cuenta, sin SDK de seguimiento, sin publicidad, sin base de datos en la nube. Todas las ofertas, el historial, los registros y los ajustes se quedan solo en este dispositivo.</string>
     <string name="section_database">Base de datos</string>
-    <string name="db_text">Elimina por completo las ofertas, instantáneas, el historial y los registros de análisis. El próximo análisis crea una nueva base de referencia.</string>
+    <string name="db_text">Elimina por completo las ofertas, los favoritos, las instantáneas, el historial y los registros de análisis. El próximo análisis crea una nueva base de referencia.</string>
     <string name="db_reset">Restablecer base de datos</string>
     <string name="db_dialog_title">¿Restablecer la base de datos?</string>
-    <string name="db_dialog_text">Todas las ofertas, instantáneas, historiales y registros de análisis guardados se eliminan de forma permanente. No se puede deshacer.</string>
+    <string name="db_dialog_text">Todas las ofertas, favoritos, instantáneas, historiales y registros de análisis guardados se eliminan de forma permanente. No se puede deshacer.</string>
     <string name="db_confirm">Eliminar definitivamente</string>
     <string name="msg_db_reset">Base de datos restablecida por completo.</string>
     <string name="section_app">App</string>
@@ -263,6 +272,7 @@
     <string name="ex_field">Campo de estudio (deducido)</string>
     <string name="ex_last_seen">Última vez vista en GovJobs</string>
     <string name="ex_viewed">Vista en la app</string>
+    <string name="ex_favorite">En favoritos desde</string>
     <string name="ex_url_hint">Indicación de fecha en la URL (no es fecha de publicación)</string>
     <string name="ex_no_jobs">No hay ofertas en esta selección.</string>
     <string name="ex_page">Página %1$d</string>

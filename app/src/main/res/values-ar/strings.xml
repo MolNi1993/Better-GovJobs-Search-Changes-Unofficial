@@ -3,6 +3,7 @@
 <resources>
     <string name="nav_home">الرئيسية</string>
     <string name="nav_jobs">الوظائف</string>
+    <string name="nav_favorites">المفضلة</string>
     <string name="nav_history">السجل</string>
     <string name="nav_settings">الإعدادات</string>
     <string name="action_reset">إعادة تعيين المدخلات</string>
@@ -10,7 +11,7 @@
     <string name="action_debug_log">سجل التصحيح</string>
     <string name="action_more">مزيد من الخيارات</string>
     <string name="reset_dialog_title">إعادة تعيين المدخلات؟</string>
-    <string name="reset_dialog_text">سيعود البحث والمرشحات والترتيب ومجلد الإخراج وجميع الإعدادات إلى حالتها الأولى. تبقى الوظائف المحفوظة والسجل واللغة كما هي.</string>
+    <string name="reset_dialog_text">سيعود البحث والمرشحات والترتيب ومجلد الإخراج وجميع الإعدادات إلى حالتها الأولى. تبقى الوظائف المحفوظة والمفضلة والسجل واللغة كما هي.</string>
     <string name="reset_confirm">إعادة تعيين</string>
     <string name="reset_done">تمت إعادة تعيين المدخلات.</string>
     <string name="exit_dialog_title">إغلاق التطبيق؟</string>
@@ -88,6 +89,7 @@
     <string name="sort_title">العنوان</string>
     <string name="sort_organisation">الوزارة/الإدارة</string>
     <string name="sort_group">الفئة الوظيفية/فئة الراتب</string>
+    <string name="sort_marked">الأحدث إضافة</string>
     <string name="workload_full">دوام كامل</string>
     <string name="workload_part">دوام جزئي</string>
     <string name="workload_other">عبء عمل آخر (tâche)</string>
@@ -108,6 +110,13 @@
     <string name="empty_filtered">لا توجد وظيفة تطابق البحث والمرشحات الحالية.</string>
     <string name="empty_all">لم تُحفظ أي وظائف بعد. ابدأ فحصًا عبر «افحص الآن».</string>
     <string name="empty_tab">لا توجد وظائف في هذه الفئة في آخر فحص ناجح.</string>
+    <string name="favorites_subtitle">الوظائف التي ميّزتها في مكان واحد، حتى بعد اختفائها من GovJobs.</string>
+    <string name="favorite_add">إضافة إلى المفضلة</string>
+    <string name="favorite_remove">إزالة من المفضلة</string>
+    <string name="favorite_since">في المفضلة منذ %1$s</string>
+    <string name="favorite_removed">تمت الإزالة من المفضلة.</string>
+    <string name="undo">تراجع</string>
+    <string name="empty_favorites">لا توجد مفضلة بعد. اضغط على النجمة بجانب وظيفة لجمعها هنا.</string>
     <string name="list_count">%1$d وظيفة · مرتبة حسب %2$s</string>
     <string name="filter_reset_all">إعادة تعيين الكل</string>
     <string name="filter_intro">يمكن الجمع بين عدة مرشحات (و). يبقى الاختيار محفوظًا حتى تغيّره – حتى بعد الفحوصات الجديدة وإعادة تشغيل التطبيق.</string>
@@ -226,10 +235,10 @@
     <string name="section_privacy">الخصوصية</string>
     <string name="privacy_text">بلا حساب، بلا أدوات تتبّع، بلا إعلانات، بلا قاعدة بيانات سحابية. تبقى كل الوظائف وسجل الفحوصات والسجلات والإعدادات على هذا الجهاز فقط.</string>
     <string name="section_database">قاعدة البيانات</string>
-    <string name="db_text">يحذف الوظائف واللقطات وسجل الفحوصات وسجلاتها بالكامل. ينشئ الفحص التالي بيانات أساسية جديدة.</string>
+    <string name="db_text">يحذف الوظائف والمفضلة واللقطات وسجل الفحوصات وسجلاتها بالكامل. ينشئ الفحص التالي بيانات أساسية جديدة.</string>
     <string name="db_reset">إعادة تعيين قاعدة البيانات</string>
     <string name="db_dialog_title">إعادة تعيين قاعدة البيانات؟</string>
-    <string name="db_dialog_text">ستُحذف كل الوظائف واللقطات وسجلات الفحص المحفوظة نهائيًا. لا يمكن التراجع عن ذلك.</string>
+    <string name="db_dialog_text">ستُحذف كل الوظائف والمفضلة واللقطات وسجلات الفحص المحفوظة نهائيًا. لا يمكن التراجع عن ذلك.</string>
     <string name="db_confirm">حذف نهائي</string>
     <string name="msg_db_reset">تمت إعادة تعيين قاعدة البيانات بالكامل.</string>
     <string name="section_app">التطبيق</string>
@@ -263,6 +272,7 @@
     <string name="ex_field">التخصص (مستنتج)</string>
     <string name="ex_last_seen">آخر ظهور على GovJobs</string>
     <string name="ex_viewed">شوهدت في التطبيق</string>
+    <string name="ex_favorite">في المفضلة منذ</string>
     <string name="ex_url_hint">إشارة التاريخ في الرابط (ليست تاريخ نشر)</string>
     <string name="ex_no_jobs">لا توجد وظائف في هذا الاختيار.</string>
     <string name="ex_page">صفحة %1$d</string>

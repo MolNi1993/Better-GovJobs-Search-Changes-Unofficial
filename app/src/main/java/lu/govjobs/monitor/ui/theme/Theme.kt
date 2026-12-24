@@ -97,6 +97,12 @@ fun GovJobsTheme(
     MaterialTheme(colorScheme = scheme, typography = AppTypography, content = content)
 }
 
+/** Fixed gold for the favourite star; like [seenGreen] independent of dynamic (wallpaper) colours. */
+@Composable
+@ReadOnlyComposable
+fun favoriteGold(): Color =
+    if (MaterialTheme.colorScheme.surface.luminance() < 0.5f) Color(0xFFFFC94D) else Color(0xFFA86400)
+
 /** Fixed green for the "seen" marker; deliberately independent of dynamic (wallpaper) colours. */
 @Composable
 @ReadOnlyComposable

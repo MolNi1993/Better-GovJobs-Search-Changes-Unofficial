@@ -3,6 +3,7 @@
 <resources>
     <string name="nav_home">হোম</string>
     <string name="nav_jobs">চাকরি</string>
+    <string name="nav_favorites">পছন্দসই</string>
     <string name="nav_history">ইতিহাস</string>
     <string name="nav_settings">সেটিংস</string>
     <string name="action_reset">ইনপুট রিসেট করুন</string>
@@ -10,7 +11,7 @@
     <string name="action_debug_log">ডিবাগ লগ</string>
     <string name="action_more">আরও বিকল্প</string>
     <string name="reset_dialog_title">ইনপুট রিসেট করবেন?</string>
-    <string name="reset_dialog_text">খোঁজ, ফিল্টার, ক্রম, আউটপুট ফোল্ডার এবং সব সেটিংস প্রাথমিক অবস্থায় ফিরে যাবে। সংরক্ষিত চাকরি, ইতিহাস ও ভাষা থেকে যাবে।</string>
+    <string name="reset_dialog_text">খোঁজ, ফিল্টার, ক্রম, আউটপুট ফোল্ডার এবং সব সেটিংস প্রাথমিক অবস্থায় ফিরে যাবে। সংরক্ষিত চাকরি, পছন্দসই, ইতিহাস ও ভাষা থেকে যাবে।</string>
     <string name="reset_confirm">রিসেট করুন</string>
     <string name="reset_done">ইনপুট রিসেট হয়েছে।</string>
     <string name="exit_dialog_title">অ্যাপ বন্ধ করবেন?</string>
@@ -88,6 +89,7 @@
     <string name="sort_title">শিরোনাম</string>
     <string name="sort_organisation">মন্ত্রণালয়/প্রশাসন</string>
     <string name="sort_group">ক্যারিয়ার/বেতন গ্রুপ</string>
+    <string name="sort_marked">সম্প্রতি যোগ করা</string>
     <string name="workload_full">পূর্ণকালীন</string>
     <string name="workload_part">খণ্ডকালীন</string>
     <string name="workload_other">অন্যান্য কাজের পরিমাণ (tâche)</string>
@@ -108,6 +110,13 @@
     <string name="empty_filtered">বর্তমান খোঁজ ও ফিল্টারের সঙ্গে কোনো চাকরি মেলেনি।</string>
     <string name="empty_all">এখনও কোনো চাকরি সংরক্ষিত হয়নি। “এখনই যাচাই করুন” দিয়ে স্ক্যান শুরু করুন।</string>
     <string name="empty_tab">শেষ সফল স্ক্যানে এই বিভাগে কোনো চাকরি ছিল না।</string>
+    <string name="favorites_subtitle">আপনার চিহ্নিত চাকরি এক জায়গায় – GovJobs থেকে সরে গেলেও।</string>
+    <string name="favorite_add">পছন্দসইয়ে যোগ করুন</string>
+    <string name="favorite_remove">পছন্দসই থেকে সরান</string>
+    <string name="favorite_since">পছন্দসইয়ে যোগ হয়েছে: %1$s</string>
+    <string name="favorite_removed">পছন্দসই থেকে সরানো হয়েছে।</string>
+    <string name="undo">ফিরিয়ে আনুন</string>
+    <string name="empty_favorites">এখনও কোনো পছন্দসই চাকরি নেই। কোনো চাকরির তারায় ট্যাপ করুন, সেটি এখানে জমা হবে।</string>
     <string name="list_count">%1$dটি চাকরি · ক্রম: %2$s</string>
     <string name="filter_reset_all">সব রিসেট করুন</string>
     <string name="filter_intro">একাধিক ফিল্টার একসঙ্গে ব্যবহার করা যায় (AND)। আপনি না বদলানো পর্যন্ত নির্বাচন থেকে যায় – নতুন স্ক্যান ও অ্যাপ আবার চালু করার পরেও।</string>
@@ -226,10 +235,10 @@
     <string name="section_privacy">গোপনীয়তা</string>
     <string name="privacy_text">কোনো অ্যাকাউন্ট নেই, কোনো ট্র্যাকিং SDK নেই, কোনো বিজ্ঞাপন নেই, কোনো ক্লাউড ডেটাবেস নেই। সব চাকরি, স্ক্যান ইতিহাস, লগ ও সেটিংস শুধু এই ডিভাইসেই থাকে।</string>
     <string name="section_database">ডেটাবেস</string>
-    <string name="db_text">চাকরি, স্ন্যাপশট, স্ক্যান ইতিহাস ও স্ক্যান লগ সম্পূর্ণ মুছে ফেলে। পরের স্ক্যান নতুন ভিত্তি ডেটা তৈরি করে।</string>
+    <string name="db_text">চাকরি, পছন্দসই, স্ন্যাপশট, স্ক্যান ইতিহাস ও স্ক্যান লগ সম্পূর্ণ মুছে ফেলে। পরের স্ক্যান নতুন ভিত্তি ডেটা তৈরি করে।</string>
     <string name="db_reset">ডেটাবেস রিসেট করুন</string>
     <string name="db_dialog_title">ডেটাবেস রিসেট করবেন?</string>
-    <string name="db_dialog_text">সব সংরক্ষিত চাকরি, স্ন্যাপশট, স্ক্যান ইতিহাস ও স্ক্যান লগ স্থায়ীভাবে মুছে যাবে। এটি ফিরিয়ে আনা যাবে না।</string>
+    <string name="db_dialog_text">সব সংরক্ষিত চাকরি, পছন্দসই, স্ন্যাপশট, স্ক্যান ইতিহাস ও স্ক্যান লগ স্থায়ীভাবে মুছে যাবে। এটি ফিরিয়ে আনা যাবে না।</string>
     <string name="db_confirm">স্থায়ীভাবে মুছুন</string>
     <string name="msg_db_reset">ডেটাবেস সম্পূর্ণ রিসেট হয়েছে।</string>
     <string name="section_app">অ্যাপ</string>
@@ -263,6 +272,7 @@
     <string name="ex_field">অধ্যয়নের বিষয় (নির্ণীত)</string>
     <string name="ex_last_seen">GovJobs-এ শেষবার দেখা</string>
     <string name="ex_viewed">অ্যাপে দেখা হয়েছে</string>
+    <string name="ex_favorite">পছন্দসইয়ে যোগ হয়েছে</string>
     <string name="ex_url_hint">URL-এ তারিখের ইঙ্গিত (প্রকাশের তারিখ নয়)</string>
     <string name="ex_no_jobs">এই নির্বাচনে কোনো চাকরি নেই।</string>
     <string name="ex_page">পৃষ্ঠা %1$d</string>

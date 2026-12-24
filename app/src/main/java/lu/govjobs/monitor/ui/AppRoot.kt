@@ -5,6 +5,7 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -30,6 +31,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.launch
 import lu.govjobs.monitor.AppContainer
@@ -52,6 +55,7 @@ import lu.govjobs.monitor.work.Notifications
 enum class Destination(@param:StringRes val label: Int, @param:DrawableRes val icon: Int) {
     HOME(R.string.nav_home, R.drawable.ic_home),
     JOBS(R.string.nav_jobs, R.drawable.ic_list),
+    FAVORITES(R.string.nav_favorites, R.drawable.ic_star),
     HISTORY(R.string.nav_history, R.drawable.ic_history),
     SETTINGS(R.string.nav_settings, R.drawable.ic_settings)
 }
@@ -67,6 +71,8 @@ fun AppRoot(
     val factory = remember(container) { AppViewModelFactory(container) }
     val homeViewModel: HomeViewModel = viewModel(factory = factory)
     val jobsViewModel: JobsViewModel = viewModel(factory = factory)
+    val favoritesFactory = remember(container) { AppViewModelFactory(container, favorites = true) }
+    val favoritesViewModel: JobsViewModel = viewModel(key = "favorites", factory = favoritesFactory)
     val settingsViewModel: SettingsViewModel = viewModel(factory = factory)
 
     // Saveable, so returning from the browser lands on the same screen even if Android had to
@@ -99,6 +105,7 @@ fun AppRoot(
     fun resetInputs() {
         DebugLog.i("UI", "Reset inputs")
         jobsViewModel.resetInputs()
+        favoritesViewModel.resetInputs()
         settingsViewModel.resetInputs()
         container.scanController.clearMessages()
         detailKey = null
@@ -185,7 +192,17 @@ fun AppRoot(
                             selected = destination == entry,
                             onClick = { destination = entry },
                             icon = { Icon(painterResource(entry.icon), contentDescription = label) },
-                            label = { Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                            label = {
+                                // Five entries leave little room: long labels shrink before they are cut.
+                                Text(
+                                    label,
+                                    modifier = Modifier.padding(horizontal = 2.dp),
+                                    letterSpacing = 0.sp,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = 12.sp, stepSize = 0.5.sp)
+                                )
+                            }
                         )
                     }
                 }
@@ -223,6 +240,12 @@ fun AppRoot(
 
                     Destination.JOBS -> JobsScreen(
                         viewModel = jobsViewModel,
+                        snackbarHostState = snackbarHostState,
+                        onOpenJob = { detailKey = it }
+                    )
+
+                    Destination.FAVORITES -> JobsScreen(
+                        viewModel = favoritesViewModel,
                         snackbarHostState = snackbarHostState,
                         onOpenJob = { detailKey = it }
                     )

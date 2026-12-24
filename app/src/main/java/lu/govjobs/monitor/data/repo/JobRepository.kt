@@ -42,6 +42,12 @@ class JobRepository(private val db: AppDatabase) {
 
     suspend fun markUnseen(identityKey: String) = db.jobDao().markUnseen(identityKey)
 
+    /** [addedAt] only differs from now when a removal is undone: the original date comes back. */
+    suspend fun addFavorite(identityKey: String, addedAt: Long = System.currentTimeMillis()) =
+        db.jobDao().addFavorite(identityKey, addedAt)
+
+    suspend fun removeFavorite(identityKey: String) = db.jobDao().removeFavorite(identityKey)
+
     /** Closes scan rows that were left in RUNNING state by a killed process. */
     suspend fun recoverInterruptedScans(message: String) {
         db.scanDao().failAllRunning(System.currentTimeMillis(), message)

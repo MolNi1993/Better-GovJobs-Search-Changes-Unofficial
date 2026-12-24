@@ -3,6 +3,7 @@
 <resources>
     <string name="nav_home">होम</string>
     <string name="nav_jobs">नौकरियाँ</string>
+    <string name="nav_favorites">पसंदीदा</string>
     <string name="nav_history">इतिहास</string>
     <string name="nav_settings">सेटिंग्स</string>
     <string name="action_reset">इनपुट रीसेट करें</string>
@@ -10,7 +11,7 @@
     <string name="action_debug_log">डीबग लॉग</string>
     <string name="action_more">और विकल्प</string>
     <string name="reset_dialog_title">इनपुट रीसेट करें?</string>
-    <string name="reset_dialog_text">खोज, फ़िल्टर, क्रम, आउटपुट फ़ोल्डर और सभी सेटिंग्स शुरुआती स्थिति में लौट आएँगी। सहेजी गई नौकरियाँ, इतिहास और भाषा बनी रहेंगी।</string>
+    <string name="reset_dialog_text">खोज, फ़िल्टर, क्रम, आउटपुट फ़ोल्डर और सभी सेटिंग्स शुरुआती स्थिति में लौट आएँगी। सहेजी गई नौकरियाँ, पसंदीदा, इतिहास और भाषा बनी रहेंगी।</string>
     <string name="reset_confirm">रीसेट करें</string>
     <string name="reset_done">इनपुट रीसेट हो गए।</string>
     <string name="exit_dialog_title">ऐप बंद करें?</string>
@@ -88,6 +89,7 @@
     <string name="sort_title">शीर्षक</string>
     <string name="sort_organisation">मंत्रालय/प्रशासन</string>
     <string name="sort_group">करियर/वेतन समूह</string>
+    <string name="sort_marked">हाल में जोड़ी गई</string>
     <string name="workload_full">पूर्णकालिक</string>
     <string name="workload_part">अंशकालिक</string>
     <string name="workload_other">अन्य कार्यभार (tâche)</string>
@@ -108,6 +110,13 @@
     <string name="empty_filtered">कोई नौकरी मौजूदा खोज और फ़िल्टर से मेल नहीं खाती।</string>
     <string name="empty_all">अभी तक कोई नौकरी सहेजी नहीं गई। “अभी जाँचें” से स्कैन शुरू करें।</string>
     <string name="empty_tab">पिछले सफल स्कैन में इस श्रेणी में कोई नौकरी नहीं थी।</string>
+    <string name="favorites_subtitle">आपकी चुनी हुई नौकरियाँ एक ही जगह – GovJobs से हट जाने के बाद भी।</string>
+    <string name="favorite_add">पसंदीदा में जोड़ें</string>
+    <string name="favorite_remove">पसंदीदा से हटाएँ</string>
+    <string name="favorite_since">पसंदीदा में जोड़ी गई: %1$s</string>
+    <string name="favorite_removed">पसंदीदा से हटा दी गई।</string>
+    <string name="undo">वापस लाएँ</string>
+    <string name="empty_favorites">अभी कोई पसंदीदा नौकरी नहीं है। किसी नौकरी के तारे पर टैप करें, वह यहाँ दिखेगी।</string>
     <string name="list_count">%1$d नौकरी(याँ) · क्रम: %2$s</string>
     <string name="filter_reset_all">सब रीसेट करें</string>
     <string name="filter_intro">कई फ़िल्टर मिलाए जा सकते हैं (AND)। चुनाव तब तक बना रहता है जब तक आप उसे न बदलें – नए स्कैन और ऐप दोबारा शुरू होने के बाद भी।</string>
@@ -226,10 +235,10 @@
     <string name="section_privacy">गोपनीयता</string>
     <string name="privacy_text">कोई खाता नहीं, कोई ट्रैकिंग SDK नहीं, कोई विज्ञापन नहीं, कोई क्लाउड डेटाबेस नहीं। सभी नौकरियाँ, स्कैन इतिहास, लॉग और सेटिंग्स केवल इसी डिवाइस पर रहती हैं।</string>
     <string name="section_database">डेटाबेस</string>
-    <string name="db_text">नौकरियाँ, स्नैपशॉट, स्कैन इतिहास और स्कैन लॉग पूरी तरह हटाता है। अगला स्कैन नया आधार डेटा बनाता है।</string>
+    <string name="db_text">नौकरियाँ, पसंदीदा, स्नैपशॉट, स्कैन इतिहास और स्कैन लॉग पूरी तरह हटाता है। अगला स्कैन नया आधार डेटा बनाता है।</string>
     <string name="db_reset">डेटाबेस रीसेट करें</string>
     <string name="db_dialog_title">डेटाबेस रीसेट करें?</string>
-    <string name="db_dialog_text">सभी सहेजी गई नौकरियाँ, स्नैपशॉट, स्कैन इतिहास और स्कैन लॉग स्थायी रूप से हट जाएँगे। इसे वापस नहीं किया जा सकता।</string>
+    <string name="db_dialog_text">सभी सहेजी गई नौकरियाँ, पसंदीदा, स्नैपशॉट, स्कैन इतिहास और स्कैन लॉग स्थायी रूप से हट जाएँगे। इसे वापस नहीं किया जा सकता।</string>
     <string name="db_confirm">स्थायी रूप से हटाएँ</string>
     <string name="msg_db_reset">डेटाबेस पूरी तरह रीसेट हुआ।</string>
     <string name="section_app">ऐप</string>
@@ -263,6 +272,7 @@
     <string name="ex_field">अध्ययन क्षेत्र (निकाला गया)</string>
     <string name="ex_last_seen">GovJobs पर आख़िरी बार देखी</string>
     <string name="ex_viewed">ऐप में देखी गई</string>
+    <string name="ex_favorite">पसंदीदा में जोड़ी गई</string>
     <string name="ex_url_hint">URL में तिथि का संकेत (प्रकाशन तिथि नहीं)</string>
     <string name="ex_no_jobs">इस चयन में कोई नौकरी नहीं।</string>
     <string name="ex_page">पेज %1$d</string>

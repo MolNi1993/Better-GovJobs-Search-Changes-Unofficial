@@ -95,11 +95,13 @@ class ExportManager(
 
         private val KIND_DE = mapOf(
             "NEW" to "Neu", "CHANGED" to "Geaendert", "REAPPEARED" to "WiederErschienen",
-            "REMOVED" to "Verschwunden", "ALL" to "Alle", "LOG" to "Protokoll"
+            "REMOVED" to "Verschwunden", "ALL" to "Alle",
+            "FAVORITES" to "Favoriten", "LOG" to "Protokoll"
         )
         private val KIND_EN = mapOf(
             "NEW" to "New", "CHANGED" to "Changed", "REAPPEARED" to "Reappeared",
-            "REMOVED" to "Removed", "ALL" to "All", "LOG" to "Log"
+            "REMOVED" to "Removed", "ALL" to "All",
+            "FAVORITES" to "Favorites", "LOG" to "Log"
         )
 
         /** ASCII part of an export file name: German in German, English in all other languages. */

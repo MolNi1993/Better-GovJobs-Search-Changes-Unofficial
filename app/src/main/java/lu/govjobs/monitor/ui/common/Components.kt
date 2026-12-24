@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.MaterialTheme
@@ -26,6 +28,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import kotlinx.coroutines.delay
 import lu.govjobs.monitor.R
@@ -37,6 +40,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import lu.govjobs.monitor.domain.ScanProgress
+import lu.govjobs.monitor.ui.theme.favoriteGold
 
 @Composable
 fun SectionCard(
@@ -104,6 +108,18 @@ fun StatTile(
                 else MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
+    }
+}
+
+/** Star that marks an offer as a favourite: filled = marked, outline = not marked. */
+@Composable
+fun FavoriteButton(favorite: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier) {
+    IconButton(onClick = onToggle, modifier = modifier) {
+        Icon(
+            painterResource(if (favorite) R.drawable.ic_star else R.drawable.ic_star_outline),
+            contentDescription = stringResource(if (favorite) R.string.favorite_remove else R.string.favorite_add),
+            tint = if (favorite) favoriteGold() else MaterialTheme.colorScheme.onSurfaceVariant
+        )
     }
 }
 

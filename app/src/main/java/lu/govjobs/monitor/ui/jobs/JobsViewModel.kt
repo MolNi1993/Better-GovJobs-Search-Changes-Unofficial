@@ -19,6 +19,7 @@ import lu.govjobs.monitor.data.export.ExportManager
 import lu.govjobs.monitor.data.export.ExportResult
 import lu.govjobs.monitor.data.export.PdfExporter
 import lu.govjobs.monitor.data.export.TxtExporter
+import lu.govjobs.monitor.debug.DebugLog
 import lu.govjobs.monitor.domain.FilterOptions
 import lu.govjobs.monitor.domain.JobFilter
 import lu.govjobs.monitor.domain.JobQuery
@@ -48,23 +49,30 @@ data class ExportFeedback(val message: String, val uri: Uri?, val mime: String)
  * Tab, sort, search, filters and the scroll position of every tab are kept in the
  * [SavedStateHandle], so they survive leaving the list (detail view, browser) and even Android
  * killing the app process in the background.
+ *
+ * With [favorites] = true the same list logic (search, sort, filter, export) serves the favourites
+ * screen: it stays on [JobTab.FAVORITES] and keeps its own sort order and filters.
  */
 class JobsViewModel(
     private val container: AppContainer,
-    private val saved: SavedStateHandle
+    private val saved: SavedStateHandle,
+    val favorites: Boolean = false
 ) : ViewModel() {
 
+    private val homeTab = if (favorites) JobTab.FAVORITES else JobTab.NEW
+    private val defaultSort = JobSort.defaultFor(favorites)
+
     private val tab = MutableStateFlow(
-        saved.get<String>(KEY_TAB)?.let { runCatching { JobTab.valueOf(it) }.getOrNull() } ?: JobTab.NEW
+        saved.get<String>(KEY_TAB)?.let { runCatching { JobTab.valueOf(it) }.getOrNull() } ?: homeTab
     )
     // Sort and filters are also stored permanently, so they stay as the user left them across
     // scans and app restarts until the user changes them.
     private val sort = MutableStateFlow(
-        (saved.get<String>(KEY_SORT) ?: container.settings.loadListSort())
-            ?.let { runCatching { JobSort.valueOf(it) }.getOrNull() } ?: JobSort.DISCOVERED
+        (saved.get<String>(KEY_SORT) ?: container.settings.loadListSort(favorites))
+            ?.let { runCatching { JobSort.valueOf(it) }.getOrNull() } ?: defaultSort
     )
     private val filter = MutableStateFlow(
-        decodeFilter(saved.get<ArrayList<String>>(KEY_FILTER) ?: container.settings.loadListFilter())
+        decodeFilter(saved.get<ArrayList<String>>(KEY_FILTER) ?: container.settings.loadListFilter(favorites))
     )
     private val query = MutableStateFlow(saved.get<String>(KEY_QUERY) ?: "")
 
@@ -88,14 +96,14 @@ class JobsViewModel(
             filter = input.filter,
             query = input.query,
             jobs = JobQuery.apply(allJobs, input.tab, lastScanId, input.filter, input.sort, input.query),
-            options = JobQuery.optionsOf(allJobs.filter { it.job.active }),
+            options = JobQuery.optionsOf(allJobs.filter { if (favorites) it.favorite != null else it.job.active }),
             counts = JobTab.entries.associateWith { t ->
                 allJobs.count { JobQuery.inTab(it, t, lastScanId) }
             },
             lastScanFinishedAt = lastScan?.finishedAt,
             loaded = true
         )
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), JobsUiState())
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), JobsUiState(tab = homeTab, sort = defaultSort))
 
     private data class Inputs(val tab: JobTab, val sort: JobSort, val filter: JobFilter, val query: String)
 
@@ -103,22 +111,36 @@ class JobsViewModel(
     fun selectSort(value: JobSort) {
         sort.value = value
         saved[KEY_SORT] = value.name
-        container.settings.saveListSort(value.name)
+        container.settings.saveListSort(favorites, value.name)
     }
 
     fun updateFilter(value: JobFilter) {
         filter.value = value
         val encoded = encodeFilter(value)
         saved[KEY_FILTER] = encoded
-        container.settings.saveListFilter(encoded)
+        container.settings.saveListFilter(favorites, encoded)
     }
     fun clearFilter() = updateFilter(JobFilter())
     fun updateQuery(value: String) { query.value = value; saved[KEY_QUERY] = value }
 
+    fun addFavorite(identityKey: String, addedAt: Long = System.currentTimeMillis()) {
+        viewModelScope.launch {
+            container.repository.addFavorite(identityKey, addedAt)
+            DebugLog.i("UI", "Favourite added: $identityKey")
+        }
+    }
+
+    fun removeFavorite(identityKey: String) {
+        viewModelScope.launch {
+            container.repository.removeFavorite(identityKey)
+            DebugLog.i("UI", "Favourite removed: $identityKey")
+        }
+    }
+
     /** Part of "reset inputs": tab, sort, filters, search and scroll positions back to the start. */
     fun resetInputs() {
-        tab.value = JobTab.NEW
-        sort.value = JobSort.DISCOVERED
+        tab.value = homeTab
+        sort.value = defaultSort
         filter.value = JobFilter()
         query.value = ""
         saved.keys().filter { it.startsWith("jobs_") }.forEach { saved.remove<Any>(it) }

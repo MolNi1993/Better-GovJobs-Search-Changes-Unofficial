@@ -13,7 +13,15 @@ enum class JobTab(@param:StringRes val labelRes: Int) {
     CHANGED(R.string.tab_changed),
     REAPPEARED(R.string.tab_reappeared),
     REMOVED(R.string.tab_removed),
-    ALL(R.string.tab_all)
+    ALL(R.string.tab_all),
+
+    /** The favourites list. Shown as a screen of its own, not as a tab of the job list. */
+    FAVORITES(R.string.nav_favorites);
+
+    companion object {
+        /** The tabs of the job list. */
+        val listTabs: List<JobTab> = entries - FAVORITES
+    }
 }
 
 enum class JobSort(@param:StringRes val labelRes: Int) {
@@ -21,7 +29,17 @@ enum class JobSort(@param:StringRes val labelRes: Int) {
     DEADLINE(R.string.sort_deadline),
     TITLE(R.string.sort_title),
     ORGANISATION(R.string.sort_organisation),
-    CAREER_GROUP(R.string.sort_group)
+    CAREER_GROUP(R.string.sort_group),
+
+    /** Most recently marked first. Only offered for the favourites. */
+    MARKED(R.string.sort_marked);
+
+    companion object {
+        fun optionsFor(favorites: Boolean): List<JobSort> =
+            if (favorites) listOf(MARKED) + (entries - MARKED) else entries - MARKED
+
+        fun defaultFor(favorites: Boolean): JobSort = if (favorites) MARKED else DISCOVERED
+    }
 }
 
 enum class WorkloadKind(@param:StringRes val labelRes: Int) {
@@ -105,6 +123,8 @@ object JobQuery {
 
     fun inTab(job: JobWithDetail, tab: JobTab, lastSuccessfulScanId: Long?): Boolean = when (tab) {
         JobTab.ALL -> job.job.active
+        // Favourites stay in the list even after the offer has disappeared from GovJobs.
+        JobTab.FAVORITES -> job.favorite != null
         JobTab.REMOVED -> !job.job.active && tabOf(job, lastSuccessfulScanId) == JobTab.REMOVED
         else -> job.job.active && tabOf(job, lastSuccessfulScanId) == tab
     }
@@ -123,7 +143,13 @@ object JobQuery {
             .filter { matches(it, filter) }
             .filter { needle.isEmpty() || searchBlob(it).contains(needle) }
             .toList()
-        return sort(filtered, sort).sortedBy { it.job.seenAt != null }
+        val sorted = sort(filtered, sort)
+        return if (tab == JobTab.FAVORITES) {
+            // Every favourite has usually been seen, so only offers that are gone move to the end.
+            sorted.sortedBy { !it.job.active }
+        } else {
+            sorted.sortedBy { it.job.seenAt != null }
+        }
     }
 
     private fun matches(item: JobWithDetail, f: JobFilter): Boolean {
@@ -184,6 +210,9 @@ object JobQuery {
                 { it.job.normalizedCareerGroup ?: "zzz" },
                 { TextNorm.fold(it.job.title) }
             )
+        )
+        JobSort.MARKED -> jobs.sortedWith(
+            compareByDescending<JobWithDetail> { it.favorite?.addedAt ?: 0L }.thenBy { it.job.title }
         )
     }
 

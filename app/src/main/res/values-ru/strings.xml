@@ -3,6 +3,7 @@
 <resources>
     <string name="nav_home">Главная</string>
     <string name="nav_jobs">Вакансии</string>
+    <string name="nav_favorites">Избранное</string>
     <string name="nav_history">История</string>
     <string name="nav_settings">Настройки</string>
     <string name="action_reset">Сбросить ввод</string>
@@ -10,7 +11,7 @@
     <string name="action_debug_log">Журнал отладки</string>
     <string name="action_more">Другие действия</string>
     <string name="reset_dialog_title">Сбросить ввод?</string>
-    <string name="reset_dialog_text">Поиск, фильтры, сортировка, папка вывода и все настройки вернутся к исходному состоянию. Сохранённые вакансии, история и язык останутся.</string>
+    <string name="reset_dialog_text">Поиск, фильтры, сортировка, папка вывода и все настройки вернутся к исходному состоянию. Сохранённые вакансии, избранное, история и язык останутся.</string>
     <string name="reset_confirm">Сбросить</string>
     <string name="reset_done">Ввод сброшен.</string>
     <string name="exit_dialog_title">Выйти из приложения?</string>
@@ -88,6 +89,7 @@
     <string name="sort_title">Название</string>
     <string name="sort_organisation">Министерство/ведомство</string>
     <string name="sort_group">Карьерная/зарплатная группа</string>
+    <string name="sort_marked">Недавно добавленные</string>
     <string name="workload_full">Полная занятость</string>
     <string name="workload_part">Частичная занятость</string>
     <string name="workload_other">Другая занятость (tâche)</string>
@@ -108,6 +110,13 @@
     <string name="empty_filtered">Нет вакансий, соответствующих поиску и выбранным фильтрам.</string>
     <string name="empty_all">Вакансии ещё не сохранены. Запустите проверку кнопкой «Проверить сейчас».</string>
     <string name="empty_tab">В последней успешной проверке нет вакансий в этой категории.</string>
+    <string name="favorites_subtitle">Отмеченные вакансии в одном месте – даже если они исчезли с GovJobs.</string>
+    <string name="favorite_add">Добавить в избранное</string>
+    <string name="favorite_remove">Удалить из избранного</string>
+    <string name="favorite_since">В избранном с %1$s</string>
+    <string name="favorite_removed">Удалено из избранного.</string>
+    <string name="undo">Отменить</string>
+    <string name="empty_favorites">В избранном пока ничего нет. Нажмите на звезду у вакансии, чтобы собрать её здесь.</string>
     <string name="list_count">Вакансий: %1$d · сортировка: %2$s</string>
     <string name="filter_reset_all">Сбросить всё</string>
     <string name="filter_intro">Фильтры можно комбинировать (И). Выбор сохраняется, пока вы его не измените, — в том числе после новых проверок и перезапусков.</string>
@@ -226,10 +235,10 @@
     <string name="section_privacy">Конфиденциальность</string>
     <string name="privacy_text">Без учётной записи, без SDK отслеживания, без рекламы, без облачной базы данных. Все вакансии, история, журналы и настройки хранятся только на этом устройстве.</string>
     <string name="section_database">База данных</string>
-    <string name="db_text">Полностью удаляет вакансии, снимки, историю и журналы проверок. Следующая проверка создаст новые исходные данные.</string>
+    <string name="db_text">Полностью удаляет вакансии, избранное, снимки, историю и журналы проверок. Следующая проверка создаст новые исходные данные.</string>
     <string name="db_reset">Сбросить базу данных</string>
     <string name="db_dialog_title">Сбросить базу данных?</string>
-    <string name="db_dialog_text">Все сохранённые вакансии, снимки, история и журналы проверок будут удалены безвозвратно. Это действие нельзя отменить.</string>
+    <string name="db_dialog_text">Все сохранённые вакансии, избранное, снимки, история и журналы проверок будут удалены безвозвратно. Это действие нельзя отменить.</string>
     <string name="db_confirm">Удалить безвозвратно</string>
     <string name="msg_db_reset">База данных полностью сброшена.</string>
     <string name="section_app">Приложение</string>
@@ -263,6 +272,7 @@
     <string name="ex_field">Специальность (определена)</string>
     <string name="ex_last_seen">Последний раз замечена на GovJobs</string>
     <string name="ex_viewed">Просмотрена в приложении</string>
+    <string name="ex_favorite">В избранном с</string>
     <string name="ex_url_hint">Указание даты в URL (не дата публикации)</string>
     <string name="ex_no_jobs">В этой выборке нет вакансий.</string>
     <string name="ex_page">Страница %1$d</string>

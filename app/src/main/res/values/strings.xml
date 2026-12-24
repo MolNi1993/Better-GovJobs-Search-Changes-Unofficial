@@ -3,6 +3,7 @@
 <resources>
     <string name="nav_home">Start</string>
     <string name="nav_jobs">Stellen</string>
+    <string name="nav_favorites">Favoriten</string>
     <string name="nav_history">Verlauf</string>
     <string name="nav_settings">Einstellungen</string>
     <string name="action_reset">Eingaben zurücksetzen</string>
@@ -10,7 +11,7 @@
     <string name="action_debug_log">Debug-Protokoll</string>
     <string name="action_more">Weitere Optionen</string>
     <string name="reset_dialog_title">Eingaben zurücksetzen?</string>
-    <string name="reset_dialog_text">Suche, Filter, Sortierung, Ausgabeordner und alle Einstellungen werden auf den Ausgangszustand zurückgesetzt. Gespeicherte Stellen, Verlauf und Sprache bleiben erhalten.</string>
+    <string name="reset_dialog_text">Suche, Filter, Sortierung, Ausgabeordner und alle Einstellungen werden auf den Ausgangszustand zurückgesetzt. Gespeicherte Stellen, Favoriten, Verlauf und Sprache bleiben erhalten.</string>
     <string name="reset_confirm">Zurücksetzen</string>
     <string name="reset_done">Eingaben zurückgesetzt.</string>
     <string name="exit_dialog_title">App beenden?</string>
@@ -88,6 +89,7 @@
     <string name="sort_title">Titel</string>
     <string name="sort_organisation">Ministerium/Administration</string>
     <string name="sort_group">Laufbahn-/Gehaltsgruppe</string>
+    <string name="sort_marked">Zuletzt gemerkt</string>
     <string name="workload_full">Vollzeit</string>
     <string name="workload_part">Teilzeit</string>
     <string name="workload_other">Sonstige Tâche</string>
@@ -108,6 +110,13 @@
     <string name="empty_filtered">Keine Stelle entspricht der aktuellen Suche und den gewählten Filtern.</string>
     <string name="empty_all">Noch keine Stellen gespeichert. Starte einen Scan über „Jetzt prüfen“.</string>
     <string name="empty_tab">Keine Stellen in dieser Kategorie beim letzten erfolgreichen Scan.</string>
+    <string name="favorites_subtitle">Gemerkte Stellen an einem Ort – auch wenn sie auf GovJobs verschwinden.</string>
+    <string name="favorite_add">Zu Favoriten hinzufügen</string>
+    <string name="favorite_remove">Aus Favoriten entfernen</string>
+    <string name="favorite_since">Favorit seit %1$s</string>
+    <string name="favorite_removed">Aus Favoriten entfernt.</string>
+    <string name="undo">Rückgängig</string>
+    <string name="empty_favorites">Noch keine Favoriten. Tippe bei einer Stelle auf den Stern, um sie hier zu sammeln.</string>
     <string name="list_count">%1$d Stelle(n) · sortiert nach %2$s</string>
     <string name="filter_reset_all">Alle zurücksetzen</string>
     <string name="filter_intro">Mehrere Filter lassen sich kombinieren (UND-Verknüpfung). Die Auswahl bleibt gespeichert, bis du sie änderst – auch über neue Scans und App-Neustarts hinweg.</string>
@@ -226,10 +235,10 @@
     <string name="section_privacy">Datenschutz</string>
     <string name="privacy_text">Kein Benutzerkonto, keine Tracking-SDKs, keine Werbung, keine Cloud-Datenbank. Alle Stellen, Scan-Historien, Protokolle und Einstellungen bleiben ausschließlich auf diesem Gerät.</string>
     <string name="section_database">Datenbank</string>
-    <string name="db_text">Löscht Stellen, Snapshots, Scan-Historie und Scan-Protokolle vollständig. Der nächste Scan erzeugt einen neuen Ausgangsbestand.</string>
+    <string name="db_text">Löscht Stellen, Favoriten, Snapshots, Scan-Historie und Scan-Protokolle vollständig. Der nächste Scan erzeugt einen neuen Ausgangsbestand.</string>
     <string name="db_reset">Datenbank zurücksetzen</string>
     <string name="db_dialog_title">Datenbank zurücksetzen?</string>
-    <string name="db_dialog_text">Alle gespeicherten Stellen, Snapshots, Scan-Historien und Scan-Protokolle werden endgültig gelöscht. Dieser Schritt kann nicht rückgängig gemacht werden.</string>
+    <string name="db_dialog_text">Alle gespeicherten Stellen, Favoriten, Snapshots, Scan-Historien und Scan-Protokolle werden endgültig gelöscht. Dieser Schritt kann nicht rückgängig gemacht werden.</string>
     <string name="db_confirm">Endgültig löschen</string>
     <string name="msg_db_reset">Datenbank vollständig zurückgesetzt.</string>
     <string name="section_app">App</string>
@@ -263,6 +272,7 @@
     <string name="ex_field">Fachrichtung (abgeleitet)</string>
     <string name="ex_last_seen">Zuletzt auf GovJobs gesehen</string>
     <string name="ex_viewed">In der App angesehen</string>
+    <string name="ex_favorite">Favorit seit</string>
     <string name="ex_url_hint">Datumshinweis aus der URL (kein Veröffentlichungsdatum)</string>
     <string name="ex_no_jobs">Keine Stellen in dieser Auswahl.</string>
     <string name="ex_page">Seite %1$d</string>

@@ -51,6 +51,20 @@ interface JobDao {
     @Query("UPDATE jobs SET seenAt = NULL WHERE identityKey = :identityKey")
     suspend fun markUnseen(identityKey: String)
 
+    /**
+     * Marks an offer as a favourite. An existing mark keeps its date, and an offer that is no longer
+     * in the database is ignored.
+     */
+    @Query(
+        "INSERT OR IGNORE INTO favorites (identityKey, addedAt) " +
+            "SELECT identityKey, :addedAt FROM jobs WHERE identityKey = :identityKey"
+    )
+    suspend fun addFavorite(identityKey: String, addedAt: Long)
+
+    @Query("DELETE FROM favorites WHERE identityKey = :identityKey")
+    suspend fun removeFavorite(identityKey: String)
+
+    /** Detail pages and favourite marks are deleted along with their jobs (foreign keys). */
     @Query("DELETE FROM jobs")
     suspend fun deleteAll()
 }
